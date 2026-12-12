@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+dll/dinput8.dll
+dll/*.o
+*.npy
+*.bin
+tools/.scan.json
+tools/.scan.npy
+dll/*.exe
+*.zip

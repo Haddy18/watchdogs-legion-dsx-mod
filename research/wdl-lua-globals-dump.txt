@@ -1,0 +1,1936 @@
+SetItem
+SetHackableOverrideHackingText
+RemoveImmunity
+SetNetworkVariableBool
+RemoveRecruitNPCListener
+SetCanHideInVehicle
+AgentDrawWeapon
+ArePlayersInSameTeam
+IsLoadingScreenDisplayed
+ConnectToToyCar
+SetProjectedCloudsIntensity
+GetPawnInstigator
+SetNoInteractionTextForProximityTriggerId
+CameraHideDisconnectedAnimation
+SetCrouchAllowedOverride
+StartRandomHackingFromPlayer
+ActivateCinematicMode
+ModifyBulletsInClip
+SetProfilerInfoFilter
+PushTokenString
+SetTaggerComponentStatus
+SendAICommand_Goto
+GoToPosUnspawn
+RegisterPlayableOperativesCountRequest
+StopCameraControlledNavigation
+PlayDominoDialogControlFacial
+IsMoveableEntityBlocked
+SendDamageToEntity_v2
+RemoveAllStanceControlHelper
+ReinforcementStopReinforcing_v4
+SetPlayerVariableInteger
+DisableTakedownOnPawn
+UnlockAndBuyCarOnDemand
+RemoveFluidPointOfInterest
+collectgarbage
+SetSecurityCamFriendly
+FelonyClearSWATParams
+SetGateBlocked
+ForceEnterCover
+StopVehicleBhv
+SetARReconstructionOpacity
+SetLocalPlayerPhoneMaterialOverrideByIdx
+SetHackOccludable
+SpawnFieldAI
+TerminateMissionSequenceWithDbObj
+SetCurrentSpawnPoint2
+DisplayPointOfNoReturnMessage
+CDominoDelayManager_GetInstance
+StartBareKnuckleArena
+SetSecurityCamInitialTarget
+CProximityManager:
+  RemoveProximityEntry
+  AddLuaProximityEntry
+
+RegisterOnHideObjectiveCompletedScriptCallback_v2
+EnableReinforcementCalls
+GetVehicleReliabilityFactor
+EntityHasTag
+SetDebugAnnotationEntityShapeColorAlpha
+SendAICommand_PickAndShootNPC
+IsWorldSpawningEnabled
+gcinfo
+DoCarCrash
+GetInvalidPlayerId
+HasNetworkVariable
+GetDBVariableFloat
+PlayDominoDialogControlFacial_v2
+StartVRPuzzle
+HasPersistentInt_OpScope
+GetRuleSmithFloat
+ResetKeyIntel
+CScriptCallbackSystem:
+  RemoveMissionCallback
+  RegisterMasterVariableCallback
+  RegisterOnSpawnCallback
+  UnregisterMessageListener
+  RegisterNoEntityCallback
+  BroadcastMessage
+  RegisterCLOCallback
+  RegisterMessageListener
+  RemoveGroupBehaviorCallback
+  RemoveNetworkVariableCallback
+  RemoveCLOCallback
+  RegisterTagCallback
+  RemoveNoEntityCallback
+  RegisterPlayerVariableCallback
+  RegisterMissionNoEntityCallback
+  RegisterMissionEventCallback
+  RemoveTagCallback
+  RegisterPlayerEventCallback
+  RemoveCallbacks
+  RemovePlayerEventCallback
+  RemoveMasterVariableCallback
+  RegisterNetworkVariableCallback
+  RemoveCallback
+  RegisterOnRemoveCallback
+  RemovePlayerVariableCallback
+  RegisterNonRepeatableConversationPlayedCallback
+  RegisterEventCallback
+  RegisterGroupBehaviorCallback
+
+PushIntoFirstPerson
+GetPlayerVariableEntityId
+ConnectMicrophoneToCamera
+ScriptUIIncrementCompletion
+RemoveLocationListener
+SetMissionAreaRadius
+ShowProfilingPath
+ReinforcementAddScriptedAgent
+MakeRCEntityCallBackAvailable
+StopCameraShake
+DisableCheckpointsControllers
+SetDownloadGameplayPaused
+SetClimbInteractionAllowedOverride
+AddPhotoDetectionTargetEntity
+SetSquadSupportWanderState
+WakeUpDroneCLO
+ShowGameClock
+GetLocalPlayerId
+RemoveAmmoCountBelowThresholdCallback
+SetItemInAWheelSlot
+HasProgressionTag
+SetAchievementStat
+IndicatorSetColor
+SetSlomoFactor
+HasCensusTag
+SetMasterVariableInteger
+CEnvironmentManager_GetInstance
+next
+FelonyForceSearchStart
+CreateSearchAreaController
+SetMinimapContextOverride
+GetMasterVariableInteger
+ResetCurrentSpawnPoint
+FieldAICmdGoTo
+DisposeInitialPredefinedActors
+ShowHealthBar
+CompleteVRPuzzle
+SetEngagementState
+GetPlayerIdFromPlayerIndex
+GetGlobalString
+TeleportToSpawnPoint
+UnregisterVehicleForDamageBarUpdate
+select
+ActivateDominoAnimatedCamera
+AssignPatrolToAgent_v3
+System
+AllowWeaponPickup
+RemovePlayerTag
+StartTimeLapse
+ReinforcementStartReinforcing
+ResetAllCollectibleData
+CProximityManager_GetInstance
+EnableScriptedHackHandler
+tostring
+IsLookAtTriggerInsideFOV
+SetProfilerDisabled
+PlayCrowdAnimation
+CBuddyAIManager_GetInstance
+StopProgressBar
+SquadTryToCreateCombat
+GetVehicleValue
+StartMissionMusic
+SmartphoneAppSetInstalled
+MakeRCEntityDisconnectAvailable
+SetCurrentSpawnPoint
+IsDetectionAlertStarted
+SetCraneCanMove
+SetMasterVariableEntityId
+CSector:
+
+DeactivateDroneCLO
+RequestPlayTrigger
+loadstring
+HideTutorialMenuHint
+CLivingCityManager_GetInstance
+RegisterObjectiveCompletedScriptCallback_v2
+SetAIAgentState_v2
+RemoveLoadingScreen
+StartRadioBroadcast
+SendAICommand_FollowTarget
+PlayerRespawnBehaviorController
+GetProjectileItemId
+table:
+  setn
+  insert
+  getn
+  foreachi
+  maxn
+  foreach
+  concat
+  sort
+  remove
+
+IncrementAchievementStat
+HasPlayerTag
+ShowRaidLogMessage
+RequestDominoAnimationState
+SetEntityOffset
+IndicatorSetName
+SquadTryToCreateUntargetedSearch
+SetIsDominoAboutToStartSearchingForPortal
+CollectibleGetRemainingAmount
+GetEntityIdFromPlayerIndex
+PathID
+SendAICommand_SetLKP
+AddRecruitNPCListener_v3
+UnspawnRestricted
+GetClosestPositionOnRoadNetwork
+loadfile
+Boxes:
+  $#13368780475557464521:
+    In
+    _type
+    _meta:
+      __index
+
+    Init
+    Color
+    Duration
+    Create
+    ShutDown
+
+  $#13387533394551721714:
+    _type
+    f_3_TimeElapsed
+    Init
+    f_1_Out
+    _meta:
+      __index
+
+    Create
+    In
+    LuaDependencies
+    Out
+    ShutDown
+    f_2_Out
+
+  $#11903852119638105234:
+    A
+    A_is_True
+    _meta:
+      __index
+
+    Create
+    A_xor_B
+    In
+    A_or_B
+    _graph:
+      2.000000:
+        _type:
+          _type
+          StartCommunication
+          Init
+          _meta:
+            __index
+
+          Create
+          Event_OnCommunicationFinished
+          StopCommunication
+          UnregisterCallback
+          ShutDown
+          Event_OnCommunicationStarted
+          RemoveDataDriveItem
+
+        PlayInBareknuckle
+        StopCommunicationOut
+        gameplayBeatId
+        OnCommunicationStarted
+        OnCommunicationFinished
+        _graph
+        Out
+        dbKey
+        DataDriveItemRemoved
+        StartCommunicationOut
+        opId
+
+      4.000000:
+        _type:
+          _type
+          Init
+          Input
+          _meta:
+            __index
+
+          Create
+          ShutDown
+
+        _DynamicAnchors:
+          Input
+
+        _graph
+        Out
+
+      5.000000:
+        _type
+        PlayInBareknuckle
+        StopCommunicationOut
+        gameplayBeatId
+        OnCommunicationStarted
+        OnCommunicationFinished
+        _graph
+        Out
+        dbKey
+        DataDriveItemRemoved
+        StartCommunicationOut
+        opId
+
+      7.000000:
+        _type:
+          _type
+          Resume
+          ClearCallback
+          _meta:
+            __index
+
+          Create
+          Event_TimeElapsed
+          CreateOrUpdateTimer
+          SendCommandToTimer
+          Stop
+          GetTime
+          Start
+          Init
+          Pause
+          ShutDown
+
+        Started
+        Stopped
+        Resumed
+        Paused
+        Out
+        GotTime
+        LoopingEnded
+        TimeElapsed
+        _graph
+
+      8.000000:
+        _type
+        Started
+        Stopped
+        Resumed
+        Paused
+        Out
+        GotTime
+        LoopingEnded
+        TimeElapsed
+        _graph
+
+      38.000000:
+        Enabled
+        Disabled
+        AnimationFinished
+        missionId
+        AnimationStarted
+        _graph
+        Out
+        InteractionFailed
+        InteractionFinished
+        _type:
+          _type
+          Init
+          Enable
+          _meta:
+            __index
+
+          Create
+          Event_OnInteractionFailed
+          Event_OnInteractionFinished
+          UnregisterCallback
+          Event_OnAnimationFinishedOnPlayer
+          ShutDown
+          Event_OnAnimationStartedOnPlayer
+          Event_OnInteractionStarted
+          Disable
+
+        InteractionStarted
+
+      14.000000:
+        _type
+        _DynamicAnchors:
+          Input
+
+        _graph
+        Out
+
+      _sld_BoolValue_25
+      36.000000:
+        _type
+        _DynamicAnchors:
+          Input
+
+        _graph
+        Out
+
+      39.000000:
+        Enabled
+        AutoDisable
+        callidAllLoaded
+        AllLoaded
+        _graph
+        Entity
+        combinedEntityList:
+          1.000000
+
+        _type:
+          _type
+          Init
+          Enable
+          _meta:
+            __index
+
+          Create
+          UnregisterCallback
+          ShutDown
+          Event_OnAllEntitiesGameplayReady
+          Disable
+
+        Disabled
+
+      PlayerEntity
+      _type:
+        f_14_Out
+        f_16_OnCommunicationFinished
+        LuaDependencies
+        ShutDown
+        f_28_A_is_False
+        f_10_Out
+        f_13_OnCommunicationFinished
+        f_2_OnCommunicationFinished
+        _meta:
+          __index
+
+        f_6_A_is_True
+        In
+        f_38_InteractionFinished
+        Out
+        f_36_Out
+        _type
+        f_5_OnCommunicationFinished
+        f_39_AllLoaded
+        f_6_A_is_False
+        f_26_A_is_True
+        f_37_AllLoaded
+        f_30_Out
+        f_17_A_is_True
+        f_9_Out
+        f_8_TimeElapsed
+        f_3_Out
+        f_11_Out
+        f_15_Out
+        f_20_Out
+        f_29_Out_1
+        f_29_Out_0
+        f_40_InteractionFinished
+        f_4_Out
+        f_18_Closed
+        f_25_Out
+        f_26_A_is_False
+        f_28_A_is_True
+        Init
+        f_1_Out
+        f_12_Out_0
+        f_12_Out_1
+        f_23_Out
+        Create
+        f_24_Out
+        f_17_A_is_False
+        f_7_TimeElapsed
+        f_19_Closed
+        f_33_Out
+        f_19_Out
+        f_18_Out
+
+      19.000000:
+        _type:
+          In
+          _type
+          Close
+          Init
+          ShutDown
+          _meta:
+            __index
+
+          Create
+          Open
+
+        Opened
+        _graph
+        Out
+        checkOnce
+        initStateOpen
+        open
+        Closed
+
+      40.000000:
+        Enabled
+        Disabled
+        AnimationFinished
+        missionId
+        AnimationStarted
+        _graph
+        Out
+        InteractionFailed
+        InteractionFinished
+        _type
+        InteractionStarted
+
+      23.000000:
+        _type:
+          _type
+          Condition
+          Init
+          ShutDown
+          _meta:
+            __index
+
+          Create
+          Reset
+
+        m_counter
+        _graph
+        Out
+        _DynamicAnchors:
+          Condition
+
+        m_table:
+
+
+      13.000000:
+        _type
+        PlayInBareknuckle
+        StopCommunicationOut
+        gameplayBeatId
+        OnCommunicationStarted
+        OnCommunicationFinished
+        _graph
+        Out
+        dbKey
+        DataDriveItemRemoved
+        StartCommunicationOut
+        opId
+
+      Out
+      37.000000:
+        Enabled
+        AutoDisable
+        callidAllLoaded
+        AllLoaded
+        _graph
+        Entity
+        combinedEntityList:
+          1.000000
+
+        _type
+        Disabled
+
+      16.000000:
+        _type
+        PlayInBareknuckle
+        StopCommunicationOut
+        gameplayBeatId
+        OnCommunicationStarted
+        OnCommunicationFinished
+        _graph
+        Out
+        dbKey
+        DataDriveItemRemoved
+        StartCommunicationOut
+        opId
+
+      18.000000:
+        _type
+        Opened
+        _graph
+        Out
+        checkOnce
+        initStateOpen
+        open
+        Closed
+
+      _sld_BoolValue_24
+
+    Out
+    notA_and_notB
+    A_and_B
+    A_is_False
+    _type
+
+  $#12425540729730993724:
+    _type
+    Init
+    _DynamicAnchors:
+      Out
+
+    _meta:
+      __index
+
+    Create
+    In
+    _graph
+    Out:
+      1.000000
+      0.000000
+
+    ShutDown
+
+  $#12400879330710196430
+  $#12200083980145434612
+  $#12601442446967351088:
+    Event_OnPlayerSpawned
+    Init
+    _meta:
+      __index
+
+    Create
+    In
+    UnregisterCallback
+    Out
+    ShutDown
+    PlayerID
+    _graph
+    _type
+
+  $#13145353614693073554:
+    In
+    Init
+    ShutDown
+    _meta:
+      __index
+
+    Create
+    _type
+
+  $#13587607335433288366
+  $#12001765518829376943:
+    _type
+    GetValue
+    _meta:
+      __index
+
+    Create
+    BoolValue
+    Entity
+    _graph
+    Out
+    ShutDown
+    DebugRuleName
+    RuleId
+    Init
+
+  $#13090457365828696939
+  $#12668561872033521766
+  $#11920298444469558227
+  $#12446678892427000943
+  $#11793589980238661840
+
+SetLRShadowHighPriorityNearDistance
+RegisterObjectiveUpdatedScriptCallback
+RegisterOnShowObjectiveCompletedScriptCallback_v2
+EndMissionMusic
+UnlinkEntities
+SetAIAgentInfiniteHunt
+PutToSleepDroneCLO
+CameraShakeAndGamePadRumble
+EnableTakedownOnPawn
+PlayBinkVideoFileWithSubtitleV5
+CheckIsPlayerInTeam
+SetVehicleLockState
+_G
+RequestClosePhotoCamera
+SmartphoneActivateOverride
+RemoveSquad
+StopBink
+RetrieveHackableCiviliansAround
+ExecuteConsoleCommand
+CBuddyAIManager:
+  AddMonitorOnBuddy
+  RequestIdle
+  RemoveMonitorFromBuddy
+  RequestFollow
+  GoToMonitoredCLO
+  UpdateBuddyAISettings
+  RequestPatrol
+
+CollectibleGetCurrentAmount
+DisableDebugAnnotationEntity
+UnregisterObjectiveCompletedScriptCallback_v2
+HasMediaSystemChannelLoopedOnce
+AddOrRemoveRacePath
+Game:
+  RTRegen
+  SetMaxFrameRate
+  DeActivateLog
+  RTGenesis
+  RTDefoliant
+  ActivateLog
+  AnimStartRecording
+  GetLocalPlayerId
+  RTSetWindForce
+  Exec
+  RunBatch
+  __nativedata
+
+GetDirectlyLinkedEntities
+VehicleRestrictedZone
+ForceVehicleStop
+IsDetectionAlertStopped
+GetLocalPlayerCurrency
+unpack
+CGameplayConversationManager_GetInstance
+ShowFullscreenTutorial
+EnabledLockOnAssistanceTarget
+GetPlayerVariableFloat
+AssignMainSquadLKPGroupName
+SetMissionAreaObjectiveEnteringArea
+RequestUseSoftware
+ForceHackOff
+StopMissionWithDbObj
+StopFollow
+ResetToProgressionState
+AbortAICmdStandAndShoot
+AISystemsController
+FailMission_v2
+SetPlayerVariableFloat
+ForceVehicleAlaram
+UnassignVehicleSeat
+ForcePawnsVehicleStopFunction
+EquipItem
+SetRespawnStrategyNearDeathSpot
+GetProgressionTagId
+rawget
+GetDBVariableLocalizationID
+ParallelScriptLock
+StartVehicleMovingTimer
+SetSecurityCamForceDisableFelony
+StartAfterRain
+FelonyMuteAllSounds
+SetCameraMonitorPlayerBlurIntensity
+RequestFreeFormText
+TriggerRespawnLocalPlayer
+GetGameTime
+FelonyEndChase
+IsEntityInVehicle
+CallBackToyCar
+SendCinemaZoneCleanupEvent
+EquipWolfskinItemOnEntity
+ChangeCameraControlledNavigationSettings
+UnregisterReinforcementCaller
+debug:
+  getupvalue
+  debug
+  sethook
+  getmetatable
+  gethook
+  setmetatable
+  setlocal
+  traceback
+  setfenv
+  getinfo
+  setupvalue
+  getlocal
+  getregistry
+  getfenv
+
+RegisterPersonOfInterest
+DeactivateCLOForever
+MediaSystemStartBroadcast
+HideChat
+AddOrRemoveAdditionalPath
+SetRespawnStrategyNearEntity
+GetGlobalNumber
+GetNetworkVariableEntityId
+AssignZoneToAgent
+Profiler_SendStatus
+UnBind
+ExecuteRewardList_V3
+GetToyCarStatus
+AddPhotoDetectionTarget
+SetBlockShortcuts
+SetConversationInteractionAllowed
+AddToNormalDrunkEffect
+SquadTryToCreateTargetedSearch_v2
+IsInstallPackageGlobalInstalled
+SetNetworkVariableEntityId
+SendAICmdSetCombatTarget
+ReinforcementStopReinforcing_v3
+ReinforcementStopAllReinforcements
+ShowFakeContactCard
+AssignPatrolToAgent_v2
+SetNetworkVariableFloat
+SetEnablePickup
+GetNetworkVariableFloat
+DisconnectFromFlyingDrone
+Globals:
+
+AddPhotoDetectionTargetEntityList
+LinkEntities
+ReinforcementStartReinforcing_v5
+ForceArrest
+GetDownloadGameplayRemainingTime
+UnlockPlayerActionMap
+GetNumberOfTeams
+StartSpeedCheckChallenge
+ClearCinemaZoneNotRemovableEntityList
+ResumeBink
+UseSelectedIngredient
+ShowEntity
+GetLocationState_v2
+SetForceAiming
+SetFlyingDroneAvailable
+FelonyOverrideBehaviourParams
+RegisterReinforcementCaller
+SetMasterVariableBool
+FelonySystemEnable
+CancelAICommand
+EndAllCustomMediaBroadcasts
+SmartphoneClearOverride
+GetMasterVariableBool
+DeactivateCanExitCameraForCinematic
+FelonyClearBasicParams
+SetDebugAnnotationEntityText
+AddHackCategoryAvailabilityOverride
+SetSecurityCamHostile
+Bind
+GetWeather
+FelonyEndChaseOrSearch
+RemoveInvincibility
+ReinforcementCheckState_v2
+SynchSoundAndBinkV2
+CSequenceManager_GetInstance
+ConnectToFlyingDrone
+ActivateDominoCameraContext
+LoadLMALayer
+FelonyOverrideSWATParams
+StartVehicleSpeedStats
+SucceedMission
+StartVehicleBhv
+FelonyTakeOverScriptedAgentControl
+GetAIState
+ResetCameraPosition
+StartIOP
+CScriptCallbackSystem_GetInstance
+StartProgressBar
+CompareHackingCategories
+CreateHUDDominoDelay
+CreateHUDDominoDelay_v2
+FelonyOverrideRoadBlockParams
+SetPhoneCallState
+ScriptUIMissionFail_v2
+ReinforcementSetReinforcementTarget
+SetRecruitmentTalkersInhibition
+EnableWeaponDrop
+require
+ShowWarningMessage
+OverrideOperativeScheduleToCityLocation
+CAIAgentRandomActionManager:
+  AddLuaStateLevelCheckEntry
+  RemovedLuaStateLevelCheckEntry
+
+SetCurrentUIMissionsAppVillainViewData
+SetMaterialOverrideByIdx
+GetNetworkSurfingState
+newproxy
+ActivateGameplayContext
+RemoveTarget
+GetDiamondPackageTargetId
+DisableAIlogicUseHackableGameplay
+ResetProfilerInfoId
+ExecuteReward_V2
+GetItemCount
+SetDominoCameraReference
+ForceSetCoverFunction
+StartSquad
+OpenMenuPage2
+GetMostPlayedOperative
+setfenv
+AddPlayerToTeam
+SetRespawnStrategyNearDeathSpot2
+HideAllTrainActivities
+ActivateInvincibility
+SetCustomOasisIdForProximityTriggerId
+DisplayUICelebrationModule
+FelonyStartChase
+SetInvincibility
+pairs
+AgentDrawWeaponType
+VehicleLightAndSiren
+CreateDominoDelay
+GetVehicleSpeedStatTime
+IsAccessCodeAcquired
+AddCLOEntitiesRestriction
+SetCombatAllowedOverride
+SetHackableNoText
+SetPersistentInt_OpScope
+EndHumanProjectileThrowStateMonitoring
+SquadForceVanish
+ApplyLoadedBufferOnChannels
+CreateSquad
+coroutine:
+  resume
+  yield
+  status
+  wrap
+  create
+  running
+
+FelonyAddVehicleExclusionZone
+HideCameraClippedEntity
+ForceUserOutOfCamera
+RealignCameraBehind
+BindGameplayBeatWithEntity
+EnableMissionSoftQuit
+string:
+  sub
+  upper
+  len
+  gfind
+  rep
+  find
+  match
+  char
+  dump
+  gmatch
+  reverse
+  byte
+  format
+  gsub
+  lower
+
+SetInVehicleCamera
+StartPhoneCallId
+SetCoverToCoverAllowedOverride
+FreePlayerCamera
+RemoveNPCZone
+TriggerQuitCLOOnMonitoredCLO
+CanRevive
+StartOverrideRandomizedWeather
+UnregisterCharacterAbilityMonitorEvent
+UnBindIconEntities
+CDominoSoundManager:
+  PlaySound_v2
+  SetEnableAmbiance
+  PlayDialogWithSubtitle
+  PlayDialogWithSubtitle_v2
+  PlayDialogWithSubtitle_v3
+  PlaySound
+
+GetToyCarId
+GetDBVariableBool
+IsInteractionUserRcVehicle
+SetPlayerVariableEntityId
+FelonyClearChopperParams
+FelonyCheckFelonyState
+StartOnFootFleeBehavior
+SpawnEntityFromArchetype
+GetVehicleHealthPercentage
+FailMission
+IsPlayerPawnLocal
+GetMusicID
+CreateDroneSpawnContinuouslyGameplay_v1
+SetProfilerInfoId
+GetItemCountAtWheelPos
+PopPlayerActionMap
+GetEntityPosition
+StartPlasmaPhoneCommunication_EvenInBareknuckle
+SetEntityPosition
+IsDetectionAlertFull
+ForceLeverageOnNextActorWithTag
+HideProfilingPath
+HideFakeContactCard
+SetIgnorePlayerSignal
+CreateInteractGameplay_v4
+GetNoCaseStringID
+RegisterReward
+ForceCompleteInteraction
+UnregisterIOPnpc
+GetCurrentSeat
+StartARLoadingScreen
+ClearEnvironmentWeatherOverride
+CollectibleDisplayCurrentStatus
+PlayerIsDoingAction
+GetPlayerVariableInteger
+IsPlasmaPhoneCommunication
+StartAutonomousVehicleFleeBehavior
+IsEntityBeingProfiled
+SetMissionAreaObjectiveExitingArea
+RemoveMissionWaypoint
+CEnvironmentManager:
+  ResetVisibleGIGroup
+  SetVisibleGIGroupBit
+
+PushEnvironmentWeatherOverride
+StartPlasmaPhoneCommunicationV2
+UpdateConvoy
+EquipAccessUniform
+AddSquadAgent
+SetIconClampMode
+PopEnvironmentWeatherOverride
+SetPlayerActionMap
+AddProp
+RefreshWorld
+ReinforcementStopReinforcing_v5
+StartPhoneCallChat
+CDialogManager:
+  SetMinimumPlayablePriority
+
+CreateDownloadGameplayWithDB_v1
+StopSquad
+DisableSpecialBroadcastSubtitles
+SwitchLocalPlayerInventoryList
+RequestBoroughUprisingMapSequenceV3
+HasPlayerVariable
+StopOutlineGameplay
+RegisterMobTarget
+GetGroupBehaviorGroupId
+IsMissionPlayed
+SetProfilerOn
+GetEntityBonePosition
+ReinforcementRepeatWave
+SetHandsInPocketsAllowed
+LuaLibCore:
+  ThrowError
+  IsPlugged
+  AssertNotNil
+  ShowErrorMessage
+  VerifyDataInputEntity
+  IsCloUsable
+  VerifyDataInputEntityList
+  GetProjectName
+  IsEntityUsable
+  GetCurrentBoxName
+  DataError
+
+error
+HideEntity
+GetLastHitLocation
+StopBinkVideo
+RegisterIOPnpc
+CDominoTimerManager_GetInstance
+GetVehicleIsDriveable
+CDominoWaterLevelManager_GetInstance
+SetFollowMarkerText
+GetLocalPlayerEntityId
+SetAIAgentState_v4
+RegisterVehicleForDamageBarUpdate
+tonumber
+IsEntityLinked
+CollectibleGetTotalAmount
+SetEnableLight
+SmartphoneIsOpened
+StopMADScene
+FelonyMuteEntities
+UnRegisterOpPersonToCLO
+TeleportPlayerOutsideHMA
+FelonyOverrideSearchParams
+StartFleeBehavior
+ReserveAndUseSeat
+SetHacksPermissions
+DisableHackableIncredient
+PlayMusicComponentSong
+RemoveBlackScreen
+SwitchToOperativeInPlaceFromDomino
+ReinforcementTriggerScriptedFlee
+GetPlayerTeam
+EnableCameraDoF
+ResetCoverAllowedOverride
+ForceLKPOnAIEntity
+GetCurrentGameModeName
+ShowHUDTutorial
+AddNPCZone
+GetPlayerIdFromPawnId
+GetNameFromDbObjectString
+TeleportEntity
+GetCurrentPlasmaSceneDuration
+ResetClimbInteractionAllowedOverride
+SquadTryToCreateUntargetedSearch_v2
+PutPlayerInVehicle
+CDominoDelayManager:
+  GetDelay
+  RemoveDelay
+  SetDelay
+  CreateDelay
+  SendCommand
+
+ReinforcementAdoptScriptedAgents
+math:
+  log
+  max
+  acos
+  huge
+  ldexp
+  pi
+  cos
+  tanh
+  pow
+  deg
+  tan
+  cosh
+  sinh
+  random
+  randomseed
+  frexp
+  ceil
+  floor
+  rad
+  abs
+  sqrt
+  modf
+  asin
+  min
+  mod
+  fmod
+  log10
+  atan2
+  exp
+  sin
+  atan
+
+StopFluidEffector
+GetPawnHealthPercentage
+SendAICmdSetCombat
+WaitForQualitiesLoaded
+VerifyVehicleSlowEnoughToExit
+SetPhysicsEnabled
+InterpolateLookAtEntity
+AbortPGTMissionArea
+Pickup
+SaveAudioFiles
+WaitForProgressionLayerToLoadUnregister
+EnableTakedownOnCivilian
+StopEntityHighlight
+AssignPatrolToAgent
+WakeUpDroneEntity
+PushTokenOasisId
+GetTriggerComponentContacts
+SetDoorLockState
+CallBackFlyingDrone
+LoadCustomMediaBroadcastConfig
+AutoTrackLeverageOp
+module
+GetReticleHitLocation
+AbortMission
+EnvironmentManagerSetWeather
+SetSecurityCamCanEnter
+RemovePhotoDetectionTarget
+SelectReadyToDrawWeapon
+StunAIEntity
+StartHelicopterBhv
+RecruitmentIntelActivate
+EnableDialogs
+AssignMainSquadStrategy
+IsActiveInputPC
+TurnAllVehicleLightAndSirenOff
+LoadStandaloneLayer
+RegisterRewardList
+StartCameraControlledNavigation
+TestDbObjectEngineFunction
+SetPlayerVariablePlayerId
+CDominoManager:
+  TraceConnection
+  SendCommandEventToEntity
+  RemoveDominoEntity
+  QueueCommandEventToEntity
+  IsScriptAutorunEnabled
+  SendCommandEventToEntity2
+  UnregisterEntityListForGameplayReadyCallback
+  TraceError
+  QueueCommandEventToEntity2
+  SpawnDominoEntity
+  UnregisterDominoInputListenerSignal
+  RegisterEntityListForGameplayReadyCallback
+  SendRegisteredEventToEntity
+  RegisterDominoInputListenerSignal
+  RemoveCommandEventToEntity
+
+SetPatrolSpeed_v2
+GetAICommand_InvalidID
+ChangePlayerGkModelFromHumanConfigAndVoiceActor
+GetFlyingDroneId
+GetRCUser
+GetPlayerVariablePlayerId
+HideHUDTip
+SquadTryToCreateTargetedSearch
+HackingRequestSendIsHackableEvent
+ApplyCinemaZoneCleanup
+CreateConnectionLine
+SetAchievement
+UnloadMissionLayer3
+SendDamageToEntity
+IsWounded
+GetTeamPlayerCount
+SetHubLocked
+SetOperatorManagerAutoMarkMode
+AddTarget
+EnableAIAgentZone
+IndicatorSetIsVisible
+GetConnectedRcId
+SetSpotlightBehavior
+GetMasterVariablePlayerId
+ShowMarker
+StartPGTMissionArea
+SetEmoteWheelEnabled
+StartCameraShake
+BeginEnvironmentEvent
+GetObjectiveIncrement
+assert
+DrawTextToScreen
+TriggerInitialCtosDatabaseSpawn
+LockPlayerActionMap
+SetPriorityTarget
+RemoveItem
+SetBloodSplatterOverlayEnabled
+GetPlayerVariableBool
+RemoveHackCategoryAvailabilityOverride
+StopVehicleSpeedStats
+StartEntityNetHackHighlight
+OperatorManagerAutoMarkApp
+GetLayerNameFromProgressionLayerItem
+IsSearchingForPortal
+GetOperativeIDList_v2
+MediaSystemSetPaused
+ExplodeVehicle
+IsSquadStopped
+AddHackingAvailabilityOverride
+ReinforcementStopReinforcing
+StopPlasmaPhoneCommunication
+RegisterReward_V2
+SetHackable
+StopAfterRain
+IsDetectionUnawareStarted
+GetCurrentOperative
+SetKeyIntelId
+ReinforcementCheckState
+UnregisterCLOEntityToGameplayBeat
+CreateOutlineGameplay
+SquadSetBhvParams
+UnAssignNPCOverrideConfig
+DisableMissionSoftQuit
+ShowCredits
+EnableMotionBlur
+AddExclucedEntityToRandomHackingFromPlayer
+SetDebugAnnotationEntityShapeColor
+RemoveRestrictedZone
+StopPostFxOnPlayer
+SetPersistentWithMissionLayerOnDeath
+SwitchLocalPlayerInventoryToEmpty
+GetMissionEntityName
+SendAICmdBHVstateV2
+SetFluidPointOfInterest
+StopScriptNarrativeDelay
+VRSetAsAlarm
+SetToyCarAvailable
+DummyFunction
+SendAICmdBHVstate
+GetReticleHitEntity
+GetVehicleSpeed
+StopRandomHackingFromPlayer
+ActivatePlayOnBinkChannel
+FixPlayerCamera
+ReinforcementStartReinforcing_v4
+UnregisterPlayerAttention
+PlayBinkVideoFileWithSubtitleV3
+ShowTutorialMenuHint
+ArePlayersInOpponentTeam
+GetCivilianThreatState
+ScriptUISubObjectiveUpdate
+SetAIAgentState
+TriggerCLOBhvOnMonitoredCLO
+ShowMissionModuleIdLocalPlayer_v3
+HideHUDTutorial
+StartSoundMixingFromLua
+InventoryWheel_DisableDefaultActionMap
+SendAICmdStandAndShoot
+PersistentGlobals:
+
+SendSimpleEntityEvent
+ReinforcementStopReinforcing_v2
+SetConversationInteractionSettings
+FelonyRemoveVehicleExclusionZone
+CLivingCityManager:
+  AddLuaCLOGroupMonitor
+  RemoveLuaCLOGroupMonitor
+
+IsNarrativePlayingInTheQueue
+CDominoConsoleCommandManager_GetInstance
+SecurityCameraForceEnter
+AddOpPersonToCLO
+ForceUnspawnPGTMissionArea
+SetCameraMonitorPlayerBlurLockedByScript
+GetIsVehicleParked
+setmetatable
+HideMissionModuleIdLocalPlayer_v3
+SetPlayerVariableBool
+SetWolfskinMaterialColorParameter
+RemoveEntity
+GetDBVariableSoundID
+UnloadMediaSystemService
+getmetatable
+AddStanceControlHelper
+GetDriverID
+rawset
+ResetVRPuzzle
+FelonySetHeat
+TriggerChatLine
+FelonyOverrideChopperParams
+SetVehicleChaseCheats
+ForceHackOn
+MissionCheckpoint
+CloseDoor
+LineOfSightMonitorEnable
+DeactivateNetworkSurfing
+GetNumberOfPlayers
+CDominoManager_GetInstance
+ResetScriptedHackHandler
+IsGateBlocked
+FelonyStartScan
+IsTargetEntityTagged
+PushTokenInteger
+dump_table
+RemoveCinematicSceneEntity
+tab_find_exists
+LuaLibStateless:
+  Clone
+
+AIGetSpawnedVehiclesTotal
+ResetProfilerInfoFilter
+DisableWeaponDrop
+xpcall
+SetTraitTracked
+GetEntitiesInList
+ToggleRangeCheck
+DoConsoleCommand
+AddScriptNarrativeDelay
+BlockFastTravel
+ForceEndIOP
+PauseBink
+Mission:
+  Event__SaveGame
+  Event__Game_PlayBinkVideo
+  Event__Debug_DrawText
+  Event__SetTransitionToLowContrast
+  Event__Game_PauseSequence
+  Event__SetWaterLevel
+  Event__SwitchCinematicCamera
+  Event__Debug_LogToConsole
+  Event__Game_SendSimpleEvent
+  Event__SetTimeOfDay
+  Event__Debug_Warning
+  Event__SwitchToFirstPersonCamera
+  Event__Game_ResumeSequence
+  Event__Game_PlaySequence
+  Event__MissionSetState
+  Event__Game_StopSequence
+
+DeactivateDroneEntity
+CDominoWaterLevelManager:
+  SetWaterLevel
+
+CTerrain_GetInstance
+GetGameStartOperativesList
+OverrideMeleeConfig
+ForceLKPForScriptedFelony
+GetCurrentHealth
+WaitForProgressionLayerToLoad
+ModifyDamageReceivedByEntity
+SendGenericGroupBehaviorEvent
+CreateTimeGameplay
+StartGroupBehavior
+FelonyGetSquadName
+SendGenericGroupBehaviorEventLegacy
+CancelOperativeScheduleOverride
+AddMissionWaypoint
+GoToUnspawn
+AssignGlobalDynamicActor
+LocalPlayerConflictRequest
+ReinforcementStartReinforcing_v6
+ReinforcementStartReinforcing_v3
+ScriptUIMissionAbort_v2
+DisconnectFromToyCar
+StartFleeShooting
+StopFleeBehavior
+StopOnFootFleeBehavior
+ScriptUIMissionSuccess_v2
+GetSeatEntryPos
+SquadClearBhvParams
+print
+IsSecurityCameraHostile
+SetIOPPropStateIndex
+ForceUserOutOfRC
+AreEntitiesLinkedTogether
+TriggerIOPKickOut
+GetMonitoredCLOUser
+SendIOPEvent
+GetPlatformIndex
+SetVisibility
+StopIOP
+StopSearchAreaController
+RequestBoroughUprisingMapSequenceV4
+SetBlockLinksToInGameMenu
+VideoPlayerStop
+SetCanBeDetected
+FelonyClearRoadBlockParams
+ClearGPS3DTarget
+VideoPlayerStart
+SteamPipeExplode
+SetGridShading
+GetOperativeIDList
+RemoveCensusActorListener
+AddCensusActorListener
+GetSecurityCameraUser
+StartFloatingVehicleBhv
+AgentDrawWeaponShootingType
+StopAutonomousVehicleFleeBehavior
+ReinforcementFixLocation
+RequestHackingPortal
+SquadGetState
+RemoveGameplayBeatLoadingScreen
+SetLocalPlayerClothing
+GetPersistentInt_OpScope
+TriggerRuleSmithRule
+StartPlasmaScene
+FelonyEndScan
+StopMusicComponentSong
+RemoveEntityFromContactList
+ScriptUIObjectiveSuccess
+GetRuleSmithInt
+GetRuleSmithBool
+ReinforcementIncrementWave
+SendIsAlarmActivatedEvent
+GetGlobalDynamicActor
+AddOrRemoveCustomPath
+GoToMonitoredCLO
+CameraPlayDisconnectedAnimation
+SetToyCarCannotDeploy
+SendPhysZoneCleanupEvent
+MediaSystemStopBroadcast
+SetOperativeAvailable
+GetOperativeBySlotNumber
+RemoveDataDriveItem
+PlayerFailForwardController
+SetTimeInStationOverride
+GetEntityInPrefab
+SetSpawningDelayOverride
+HasPersistentInt
+GetEntityBoneAngle
+CreateDroneBankServerPackageController
+InterpolateEntityPosition
+SetPersistentInt
+GetNPCByOpResourceName
+StopFloatingVehicleBhv
+ForceTrackingOnThisOp
+ForceStopCrouch
+AssignNPCOverrideConfig
+IsOpTracked
+ForceHackIngredient
+CAIAgentManager:
+  GetAIAgentsOfGroupFromLUA
+  GetAIAgentsOfGroupFromLUA_v2
+  GetAIDronesFromLUA
+
+Op_GetDGSceneEntities
+SetEntityAngle
+FelonyOverrideBasicParams
+SetDisableOnlyTakedownOnPawn
+UnbindGameplayBeatWithEntity
+SetEntityIsIntel
+StartEmptyRoomIOP
+SetFaceMaskAllowed
+FelonyOverrideHeatParams
+ValidateOneObjective
+dofile
+io:
+  lines
+  write
+  close
+  flush
+  open
+  output
+  type
+  read
+  stderr
+  stdin
+  input
+  stdout
+  popen
+  tmpfile
+
+GetObjectiveId
+GetEntityAngle
+ResetWolfskinItemOnEntity
+CreateObjectiveCreator
+DestroyWrappedGameplay
+ForceInteriorOnTrain
+CreateDronePackageController
+GetPersistentInt
+AbortMission_v2
+SmartphoneAppSetNew
+CAIAgentManager_GetInstance
+FindDroneEntityFromCLO
+GetDroneRegressSpeed
+CreateDroneRegressGameplay_v1
+SmartphoneIsAppInstalled
+CreateLocateGameplayController
+StartGroupBehaviorWithRoles
+CGameplayConversationManager:
+  StopConvoFromLUA
+  ResumeConvoFromLUA
+  PlayConvoFromLUA
+  StopInteraction
+  StartInteractionFromLUA
+  PauseConvoFromLUA
+  PlayConvoOnEntityListFromLUA
+
+SetNetworkVariablePlayerId
+ActivateImmunity
+CreateNeutralizeGameplay_v2
+CreateEscapeGameplay_v2
+CreateReachGameplay_v6
+CreateHackGameplay_v5
+SetDownloadGameplaySpeedCoef
+CDominoBoxInstance:
+  GetParentEntity
+  GetParentOpId
+  GetParentOpIdAndGameplayBeatIdAsAJSONString
+  GetParentGameplayBeatId
+  CreateBox
+  GetParentMissionId
+
+ReloadMediaSystemService
+StartFluidEffector
+RemoveProp
+StopTimeLapse
+ReinforcementReleaseLocation
+CreateDownloadGameplay_v7
+IndicatorSetLocNameId
+WaitForStandaloneLayerToLoadUnregister
+ForceHideTagIndicator
+GetNbrWheelWithContact
+DisableHackingSelector
+PlayPrioritySong
+SetFlyingDroneCannotDeploy
+ActivateNetworkSurfing
+SetGraphicObjectIntensity
+GetNetworkVariableBool
+package:
+  preload:
+
+  loadlib
+  loaded:
+    string
+    debug
+    package
+    _G
+    io
+    os:
+      exit
+      setlocale
+      date
+      getenv
+      difftime
+      remove
+      time
+      clock
+      tmpname
+      rename
+      execute
+
+    table
+    math
+    coroutine
+
+  loaders:
+    4.000000
+    2.000000
+    1.000000
+    3.000000
+
+  cpath
+  config
+  path
+  seeall
+
+GetDBVariableInteger
+CDominoSoundManager_GetInstance
+RegisterRewardList_V2
+MissionAreaActivation
+GetBaseHealth
+CTerrain:
+  GetSector
+
+PlayerRespawnBehaviorController_v2
+EnableFastTravel
+EnableOpSwaps
+LaunchOpSwapMenu
+GetEnableLight
+TeleportToSpawnPoint_v2
+AttachAnchor
+CDominoConsoleCommandManager:
+  RegisterConsoleCommand
+  UnregisterConsoleCommand
+
+SwitchLocalPlayerInventoryToNormal
+HasMasterVariable
+ActivateCLO
+SetTargetTagEntity
+SetLocationState_V1
+GetTimeOfDayHour
+CDominoBoxResource:
+  RegisterGlobals
+  LoadResource
+  RegisterLibrary
+  RegisterBox
+
+GetLastDamageReason
+SetOperativeUnavailable
+OpenDoor
+SetIconVisible
+PushTokenPlayerName
+SetMissionAreaShapeType
+FelonyClearSearchParams
+IsFullyProfiled
+ForceLeverageNPC
+SendActivateAlarmEvent
+ShowTextSubtitleFunction
+ScriptUIMainObjectiveUpdate
+DisplayAudioFileShortcut
+PreventWeaponPickup
+StartInitialOperativeSwapScreen
+GetRCEntityFromRCJumperDock
+ForceCompleteBareknuckleFight
+GameStartSwitchToOperativeInPlace
+StartEntityHighlight
+GetProgressionUpgradeLevel
+ReinforcementAddScriptedAgent_v2
+OpenMenuPage
+SetVehicleTintedWindows
+EnableWorldSpawning
+RemoveSquadAgent
+IsPlayerLocal
+UnregisterPlayableOperativesCountRequest
+IsCraneRopeBroken
+GameStartRemoveOperative
+AddItem
+ShowHUDTip
+RegisterPlayerAttention
+DisplayConfirmationPopup
+PlayerActiveScriptMaskControl
+LogConsole
+GetItemId
+UnAssignPatrolToAgent
+ClearRewards
+EndEnvironmentEvent
+SetProfilingEnabled
+IsRelicFound
+ResetDrunk
+MediaSystemStopCurrentBroadcast
+IsSpawnerEnabled
+SquadSetSearchOverrideParams
+SetMapMarkerPopUpDataWithMissionId
+AddToCustomDrunkEffect
+SetIsSecurityCamExitBlockedForPlayer
+SetPGTEnabled
+IsInventoryItemInWheel
+AbortMissionWithDbObj
+ForceCranePlatformPosition
+PlayBinkVideoFileWithSubtitleV4
+SetCanRevive
+SetProfilerlessTaggingEnabled
+SetFollowSpeed
+IsCLOValidForDomino
+CreateDownloadGameplayWithDB
+_VERSION
+ResetMaterialOverrideByIdx
+RegisterCharacterAbilityMonitorEvent
+SetIconOffsetForProximityTrigger
+ResetCurrentSpawnPoint2
+CalculateDistanceViaRoad
+ResetLocalPlayerPhoneMaterialOverrideByIdx
+IsMoveableEntityMoving
+UnloadLMALayer
+DisableVehicleForPlayers
+SetPlayerMaxLocomotionSpeedTypeOverride
+PushPlayerActionMap
+CloseStationInPosition
+UnlockAudioFile
+UnderwaterEntityMonitorEnable
+StopPhoneCommunication
+HackerspaceAssignOperatives
+SetMapMarkerPopUpData
+ReinforcementStartReinforcing_v2
+SquadResetSearchOverrideParams
+SetTimeOfDayHourAndMinute
+SetCharacterAbilitiesEnabled
+IsCurrentGen
+FelonyClearHeatParams
+RecruitmentIntelGetEntity
+UnregisterObjectiveUpdatedScriptCallback
+HideWarningMessage
+SetRespawnStrategyNearEntity2
+IsCloseFromSeatEntryPoint
+SetTimeScale
+UnregisterPersonOfInterest
+WakeUpCLOMonitored
+FelonyClearBehaviourParams
+SetCurrentSpawnPointType
+SetPawnImmuneToDeath
+SendAICommand_Aim
+EnableAIlogicUseHackableGameplay
+LoadLastCheckpoint
+ChangeMaterialParameter
+SendAICommand_LookAt
+CSequenceManager:
+  DominoSkipSequence
+  ClearDominoEntityPool
+  DominoStartSequence
+  StartMetaSequence
+  DominoModifySequenceEntry
+  DominoResumeSequence
+  GetSequenceDominoName
+  DominoGetEntityAtAnchor
+  AddDominoEntity
+  DominoGetSequenceSyncPointName
+  DominoStartSequenceFromBeginningWithMetaId
+  DominoLoopSequence
+  DominoPauseSequence
+  DominoStopSequence
+  DominoStartSequenceWithMetaId
+  DominoStartAtSyncPointWithMetaId
+  DominoStartSequenceFromBeginning
+  DominoStartAtSyncPoint
+  StopMetaSequence
+
+StopPhoneCall
+UnregisterOnShowObjectiveCompletedScriptCallback_v2
+StartConvoy
+UnspawnAllPedestriansInRadius
+ResumeProcessingInputs
+PostGameOver
+ClearCurrentCinematicMode
+HasSecurityCameraDetectedPlayer
+SpawnNPC
+FelonyStartCustomScan
+GameOver
+ReloadWeaponPlayer
+StopBenchmark
+SetMasterVariablePlayerId
+load
+ExecuteReward_V3
+MenuClosed
+GetMasterVariableEntityId
+ExecuteRewardList_V2
+SendCustomActionRequest
+ResetCoverToCoverAllowedOverride
+SetSafeDriving
+BegingHumanProjectileThrowStateMonitoring
+SetSquadRelationship
+StopEntityNetHackHighlight
+GetStringID
+RemoveHackingAvailabilityOverride
+EntityHasTagCategory
+StartCameraAnimatedShake
+SucceedMission_v2
+LeaveMissionWithDbObj
+StartPhoneCall
+PauseWhileLoading
+UnloadHighResArea
+GetTeamFromIndex
+LoadMissionLayer3
+SetMissionAreaDrawType
+UnloadMissionLayer4
+SendForceState
+ResetCLO
+IsPawnOnCranePlatform
+UpdateProgressBarPausedState
+RegisterCLOEntityToGameplayBeat
+ipairs
+IsMissionTracked
+StopLocateGameplayController
+GetEntityName
+IsDetectionUnawareFull
+TriggerComponentContactsCheckNow
+InventoryWheel_EnableDefaultActionMap
+ScriptUIObjectiveHide
+GetSequenceManager
+FelonyGetSquadNameFromType
+FelonyAddScriptedAgent
+SetCoverAllowedOverride
+ResetCombatAllowedOverride
+SetGPS3DTarget
+FailOneObjective
+IsAlive
+ReleaseDominoCameraContext
+ForceExitCover
+StopSoundMixingFromLua
+ResetCrouchAllowedOverride
+ForceStartCrouch
+CollectibleGetItemCount
+SmartphoneIsAppOpened
+ResetPlayerMaxLocomotionSpeedTypeOverride
+SetNetworkVariableInteger
+WaitForQualities
+StartBink
+GetDBVariableString
+HasAccessUniformEquipped
+TeleportPlayerInsideHMA_v2
+TeleportPlayerInsideHMA
+TeleportToSpawnPoint_v3
+SwitchLocalPlayerInventory
+StartPostFxOnPlayer
+GetPlayerNameDebug
+IsDead
+PushDominoContext
+GetTeamPlayerFromIndex
+BreakableEntity_NextState
+MissionCheckpoint_v2
+UsePausedMissionLayerLoading
+HideMarker
+StopConvoy
+SetCharacterWheelEnabled
+SetMasterVariableFloat
+RemovePlayerFromTeam
+GetFlyingDroneStatus
+AddPlayerTag
+SendAICommand_ShootAt
+IsSquadStopping
+SetAIAgentState_v3
+IsEntityValid
+ChangePlayerGkModelFromHumanConfig
+GetPawnIdFromPlayerId
+GetLocalCameraId
+ChangeGraphicKitModel
+EnableSpawner
+TriggerInitialSpawn
+TryTriggerHack
+StopOverrideRandomizedWeather
+Op_GetDGSceneEntity
+IsEntityLoaded
+CreateObjectiveController
+ToggleFeaturesForNarrative
+PushTokenFloat
+CreateReachGameplay_v5
+StartPhoneCallEmail
+os
+SendDectivateAlarmEvent
+GetAllEnemies
+CDominoTimerManager:
+  RemoveTimer
+  CreateTimer
+  IsPaused
+  Start
+  GetTime
+  Pause
+  Resume
+
+GetDistance3D
+GetTalkerType
+IsBroadcastBufferLoaded
+rawequal
+ShowInstallPackageGlobalProgressDialog
+Op_GetDGSceneCLO
+RequestTrainInPosition
+AddRestrictedZone
+PutToSleepDroneEntity
+SetKeyIntelIdInvasion
+SetMissionAreaMission
+PGTGetSpawnedAiEntities
+GetTimeOfDayMinute
+UnregisterOnHideObjectiveCompletedScriptCallback_v2
+AbortSetCoverFunction
+EnableDebugAnnotationEntity
+ChangeBroadcastChannelOnEntity
+SendAICommand_GotoPos
+GetInvalidEntityId
+StopCameraLock
+SynchSoundAndBink
+pcall
+LoadHighResArea
+SetInteractionScriptState
+SetCanUpdateMovementWithoutPhysics
+IsInitialSpawnDone
+IsMoveableEntityPaused
+IsConversationInteractionAllowed
+getfenv
+GetMoveableEntityMovementDirection
+SetVehicleAlarmHackable
+StopPrioritySong
+SquadTryToCreateTargetedSearch_v3
+VehicleForceFakeFollow
+HideUserInCar
+RegisterAmmoCountBelowThresholdCallback
+ShutdownVehicleEngine
+ReserveAndMoveToSeat
+GetDistance2D
+GetVehicleValuePercentage
+StartFollow
+IsVehicleEmpty
+UnspawnReleasedProjectiles
+LanesRestrictionsControl
+GetNetworkVariablePlayerId
+GetCurrentVehicleEntityId
+CloseAllStations
+CreateDroneDiamondPackageController
+EnableVehicleRadioSystemDomino
+SmartphoneGetAppId
+GetNetworkVariableInteger
+SmartphoneAppSetHidden
+StopHelicopterBhv
+SendAICommand_PlayAnim
+ShowCameraClippedEntity
+SetSquadAgentOverrideConfig
+IsSquadStarted
+GetMasterVariableFloat
+BindIconEntities
+SpawnAIVehicleAndPassengerOnRoad
+WaitForStandaloneLayerToLoad
+SetOperatorManagerAutoMarkModeWithNpcName
+FelonyStartChaseObj
+FelonySystemSetLocalUIOnlyHeatLevel
+SmartphoneAppSetAvailable
+type
+CAIAgentRandomActionManager_GetInstance
+CreateProtectGameplay_v3
+ReleaseDominoAnimatedCamera
+RegisterCinemaZoneNotRemovableEntity
+StartCameraLock
+AddLocationListener
+HideLivingCityInTrains
+SetBagleyHackActive
+StartCivilianLookAt
+GetPawnIsPassenger
+CDialogManager_GetInstance
+SetPatrolSpeed
+StopNarrativeIntelDominoScript
+SetDensityContextOverride
+

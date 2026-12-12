@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="34">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>24900</ID>
+      <Description>"[ Activate ]"</Description>
+      <Options moHideChildren="1" moAllowManualCollapseAndExpand="1"/>
+      <LastState/>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript Async="1">[ENABLE]
+
+aobscanmodule(COperativeTeamManager_GetInstance,DuniaDemo_clang_64_dx12.dll,E8 ? ? ? ? 48 85 C0 74 1C 48 83 C6 10 48 8B 08 4C 8B 81 ? ? ? ?)
+alloc(newmem,$1000,COperativeTeamManager_GetInstance)
+
+label(code)
+label(return)
+
+label(pOperativeTeamManager)
+registersymbol(pOperativeTeamManager)
+
+label(ActiveOperativeIndex)
+registersymbol(ActiveOperativeIndex)
+
+newmem:
+  mov [pOperativeTeamManager], rax
+
+code:
+  readmem(COperativeTeamManager_GetInstance+8,6)
+  jmp return
+
+pOperativeTeamManager:
+  dq 0
+
+ActiveOperativeIndex:
+  dw 0
+
+COperativeTeamManager_GetInstance+8:
+  jmp newmem
+  nop
+
+return:
+registersymbol(COperativeTeamManager_GetInstance)
+
+[DISABLE]
+
+COperativeTeamManager_GetInstance+8:
+  db 74 1C 48 83 C6 10
+
+unregistersymbol(COperativeTeamManager_GetInstance)
+unregistersymbol(pOperativeTeamManager)
+unregistersymbol(ActiveOperativeIndex)
+dealloc(newmem)
+
+{
+// ORIGINAL CODE - INJECTION POINT: DuniaDemo_clang_64_dx12.dll+3C13830
+
+DuniaDemo_clang_64_dx12.dll+3C13826: 5F                    - pop rdi
+DuniaDemo_clang_64_dx12.dll+3C13827: 5E                    - pop rsi
+DuniaDemo_clang_64_dx12.dll+3C13828: C3                    - ret 
+DuniaDemo_clang_64_dx12.dll+3C13829: CC                    - int 3 
+DuniaDemo_clang_64_dx12.dll+3C1382A: CC                    - int 3 
+DuniaDemo_clang_64_dx12.dll+3C1382B: CC                    - int 3 
+DuniaDemo_clang_64_dx12.dll+3C1382C: CC                    - int 3 
+DuniaDemo_clang_64_dx12.dll+3C1382D: CC                    - int 3 
+DuniaDemo_clang_64_dx12.dll+3C1382E: CC                    - int 3 
+DuniaDemo_clang_64_dx12.dll+3C1382F: CC                    - int 3 
+// ---------- INJECTING HERE ----------
+DuniaDemo_clang_64_dx12.dll+3C13830: 48 83 EC 28           - sub rsp,28
+// ---------- DONE INJECTING  ----------
+DuniaDemo_clang_64_dx12.dll+3C13834: E8 F7 40 B6 FF        - call DuniaDemo_clang_64_dx12.dll+3777930
+DuniaDemo_clang_64_dx12.dll+3C13839: 48 85 C0              - test rax,rax
+DuniaDemo_clang_64_dx12.dll+3C1383C: 74 11                 - je DuniaDemo_clang_64_dx12.dll+3C1384F
+DuniaDemo_clang_64_dx12.dll+3C1383E: 48 8B 10              - mov rdx,[rax]
+DuniaDemo_clang_64_dx12.dll+3C13841: 48 89 C1              - mov rcx,rax
+DuniaDemo_clang_64_dx12.dll+3C13844: 48 83 C4 28           - add rsp,28
+DuniaDemo_clang_64_dx12.dll+3C13848: 48 FF A2 90 01 00 00  - jmp qword ptr [rdx+00000190]
+DuniaDemo_clang_64_dx12.dll+3C1384F: B8 14 00 00 00        - mov eax,00000014
+DuniaDemo_clang_64_dx12.dll+3C13854: 48 83 C4 28           - add rsp,28
+DuniaDemo_clang_64_dx12.dll+3C13858: C3                    - ret 
+}
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>24901</ID>
+          <Description>"Operative Team Manager Address"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>8 Bytes</VariableType>
+          <Address>pOperativeTeamManager</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>24902</ID>
+          <Description>"Operatives Count"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>8 Bytes</VariableType>
+          <Address>pOperativeTeamManager</Address>
+          <Offsets>
+            <Offset>E0</Offset>
+          </Offsets>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>24903</ID>
+          <Description>"[Set] Operative Index to Modify"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>ActiveOperativeIndex</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>24913</ID>
+          <Description>"Operative (set index first)"</Description>
+          <Options moManualExpandCollapse="1" moAllowManualCollapseAndExpand="1"/>
+          <LastState Value="" RealAddress="00000000"/>
+          <ShowAsHex>1</ShowAsHex>
+          <ShowAsSigned>0</ShowAsSigned>
+          <GroupHeader>1</GroupHeader>
+          <Address>[pOperativeTeamManager]+108+8*[ActiveOperativeIndex]</Address>
+          <Offsets>
+            <Offset>0</Offset>
+          </Offsets>
+          <CheatEntries>
+            <CheatEntry>
+              <ID>24904</ID>
+              <Description>"Availability"</Description>
+              <DropDownList DisplayValueAsItem="1">0:Available
+1:Missing
+2:Arrested
+3:Injured
+</DropDownList>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>+18</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>24906</ID>
+              <Description>"Num Inventory Items"</Description>
+              <ShowAsSigned>0</ShowAsSigned>
+              <VariableType>4 Bytes</VariableType>
+              <Address>+AC</Address>
+            </CheatEntry>
+            <CheatEntry>
+              <ID>24911</ID>
+              <Description>"[ Open Inventory ]"</Description>
+              <LastState/>
+              <VariableType>Auto Assembler Script</VariableType>
+              <AssemblerScript>[ENABLE]
+
+{$lua}
+if syntaxcheck then return end
+
+local addr = string.format('%x', getAddressSafe('[[pOperativeTeamManager]+108+8*[ActiveOperativeIndex]] + A8'))
+createStructureForm(addr,'Group','Operative Inventory')
+assert(false)
+
+[DISABLE]
+</AssemblerScript>
+            </CheatEntry>
+          </CheatEntries>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <Structures StructVersion="2">
+    <Structure Name="Operative Inventory" AutoFill="0" AutoCreate="1" DefaultHex="0" AutoDestroy="0" DoNotSaveLocal="0" RLECompression="1" AutoCreateStructsize="4096">
+      <Elements>
+        <Element Offset="0" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000000" Description="Inventory Array Capacity" DisplayMethod="Unsigned Integer"/>
+        <Element Offset="4" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000004" Description="Inventory Array Size" DisplayMethod="Unsigned Integer"/>
+        <Element Offset="8" Vartype="Pointer" Bytesize="8" OffsetHex="00000008" Description="Inventory" DisplayMethod="Unsigned Integer">
+          <Structure Name="InvArray" AutoFill="0" AutoCreate="1" DefaultHex="0" AutoDestroy="0" DoNotSaveLocal="0" RLECompression="1" AutoCreateStructsize="4096">
+            <Elements>
+              <Element Offset="0" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000000" Description="Item 1: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="8" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000008" Description="Item 1: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="12" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000000C" Description="Item 1: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="24" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000018" Description="Item 2: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="32" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000020" Description="Item 2: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="36" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000024" Description="Item 2: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="48" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000030" Description="Item 3: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="56" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000038" Description="Item 3: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="60" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000003C" Description="Item 3: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="72" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000048" Description="Item 4: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="80" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000050" Description="Item 4: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="84" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000054" Description="Item 4: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="96" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000060" Description="Item 5: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="104" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000068" Description="Item 5: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="108" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000006C" Description="Item 5: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="120" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000078" Description="Item 6: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="128" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000080" Description="Item 6: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="132" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000084" Description="Item 6: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="144" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000090" Description="Item 7: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="152" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000098" Description="Item 7: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="156" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000009C" Description="Item 7: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="168" Vartype="8 Bytes" Bytesize="8" OffsetHex="000000A8" Description="Item 8: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="176" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000B0" Description="Item 8: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="180" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000B4" Description="Item 8: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="192" Vartype="8 Bytes" Bytesize="8" OffsetHex="000000C0" Description="Item 9: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="200" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000C8" Description="Item 9: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="204" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000CC" Description="Item 9: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="216" Vartype="8 Bytes" Bytesize="8" OffsetHex="000000D8" Description="Item 10: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="224" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000E0" Description="Item 10: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="228" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000E4" Description="Item 10: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="240" Vartype="8 Bytes" Bytesize="8" OffsetHex="000000F0" Description="Item 11: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="248" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000F8" Description="Item 11: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="252" Vartype="4 Bytes" Bytesize="4" OffsetHex="000000FC" Description="Item 11: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="264" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000108" Description="Item 12: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="272" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000110" Description="Item 12: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="276" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000114" Description="Item 12: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="288" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000120" Description="Item 13: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="296" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000128" Description="Item 13: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="300" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000012C" Description="Item 13: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="312" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000138" Description="Item 14: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="320" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000140" Description="Item 14: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="324" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000144" Description="Item 14: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="336" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000150" Description="Item 15: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="344" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000158" Description="Item 15: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="348" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000015C" Description="Item 15: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="360" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000168" Description="Item 16: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="368" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000170" Description="Item 16: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="372" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000174" Description="Item 16: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="384" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000180" Description="Item 17: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="392" Vartype="4 Bytes" Bytesize="4" OffsetHex="00000188" Description="Item 17: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="396" Vartype="4 Bytes" Bytesize="4" OffsetHex="0000018C" Description="Item 17: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="408" Vartype="8 Bytes" Bytesize="8" OffsetHex="00000198" Description="Item 18: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="416" Vartype="4 Bytes" Bytesize="4" OffsetHex="000001A0" Description="Item 18: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="420" Vartype="4 Bytes" Bytesize="4" OffsetHex="000001A4" Description="Item 18: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="432" Vartype="8 Bytes" Bytesize="8" OffsetHex="000001B0" Description="Item 19: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="440" Vartype="4 Bytes" Bytesize="4" OffsetHex="000001B8" Description="Item 19: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="444" Vartype="4 Bytes" Bytesize="4" OffsetHex="000001BC" Description="Item 19: Slot" DisplayMethod="Signed Integer"/>
+              <Element Offset="456" Vartype="8 Bytes" Bytesize="8" OffsetHex="000001C8" Description="Item 20: ID" DisplayMethod="Hexadecimal"/>
+              <Element Offset="464" Vartype="4 Bytes" Bytesize="4" OffsetHex="000001D0" Description="Item 20: Quantity" DisplayMethod="Unsigned Integer"/>
+              <Element Offset="468" Vartype="4 Bytes" Bytesize="4" OffsetHex="000001D4" Description="Item 20: Slot" DisplayMethod="Signed Integer"/>
+            </Elements>
+          </Structure>
+        </Element>
+      </Elements>
+    </Structure>
+  </Structures>
+  <Comments>Table by reg2k
+</Comments>
+</CheatTable>

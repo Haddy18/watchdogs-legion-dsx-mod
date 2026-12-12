@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheatTable CheatEngineTableVersion="31">
+  <CheatEntries>
+    <CheatEntry>
+      <ID>0</ID>
+      <Description>"Watch Dogs: Legion"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>4969EA</Color>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>25</ID>
+      <Description>"Version: UPlay 1.0"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>90B5D0</Color>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>24115</ID>
+      <Description>"-----------------------------------------------------------"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>554E4B</Color>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>24116</ID>
+      <Description>"Compact Mode"</Description>
+      <LastState/>
+      <Color>7C7570</Color>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript>{$lua}
+
+if syntaxcheck then return end
+
+[ENABLE]
+
+function cycleFullCompact( sender, force )
+  local state = not( compactmenuitem.Caption == 'Compact View Mode' )
+  if force ~= nil then
+    state = not force
+  end
+  compactmenuitem.Caption = state and 'Compact View Mode' or 'Full View Mode'
+  getMainForm().Splitter1.Visible = state
+  getMainForm().Panel4.Visible = state
+  getMainForm().Panel5.Visible = state
+end
+
+function addCompactMenu()
+  if compactmenualreadyexists then return end
+    local parent = getMainForm().Menu.Items
+    compactmenuitem = createMenuItem( parent )
+    parent.add( compactmenuitem )
+    compactmenuitem.Caption = 'Compact View Mode'
+    compactmenuitem.OnClick = cycleFullCompact
+    compactmenualreadyexists = 'yes'
+end
+
+addCompactMenu()
+cycleFullCompact( nil, true )
+return "assert (true)"
+
+[DISABLE]
+
+cycleFullCompact( nil, false )
+</AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>488</ID>
+      <Description>"[ Enable ]"</Description>
+      <Options moHideChildren="1"/>
+      <LastState Activated="1"/>
+      <Color>A96974</Color>
+      <VariableType>Auto Assembler Script</VariableType>
+      <AssemblerScript Async="1">{$STRICT}
+
+{$lua}
+
+if syntaxcheck then return end
+
+function stopExec( s )
+  error( string.format( "\r\n&gt;&gt; %s &lt;&lt;", s ) )
+end
+
+function aobScanEx( aob )
+  -- thanks panraven for this function!
+  -- https://forum.cheatengine.org/viewtopic.php?t=577536
+  -- simplified for my needs
+  local moduleBase = getAddressSafe( "DuniaDemo_clang_64_dx11.dll" ) or getAddressSafe( "DuniaDemo_clang_64_dx12.dll" )
+  local moduleSize = getModuleSize( "DuniaDemo_clang_64_dx11.dll" ) or getModuleSize( "DuniaDemo_clang_64_dx12.dll" )
+  local p, a, n, s, e = nil or '*X*W', nil or fsmNotAligned, nil or '0', getAddress( moduleBase + 0x1000 ) or 0x0, ( moduleBase + moduleSize - 0x1000 ) or 0xffffffffffffffff
+  local ms = pb and createMemScan( pb ) or createMemScan()
+  local fl = createFoundList( ms )
+  ms.firstScan( soExactValue, vtByteArray, nil, aob, nil, s, e, p, a, n, true, false, false, false )
+  ms.waitTillDone()
+  fl.initialize()
+  local result = nil
+  if fl ~= nil and fl.getCount() &gt; 0 then
+    result = createStringlist()
+    for i = 1, fl.getCount() do result.add( fl.getAddress( i - 1 ) ) end
+  end
+  fl.destroy()
+  ms.destroy()
+  return result
+end
+
+local _script = [[
+
+  label( StringExec )
+  registersymbol( StringExec )
+  label( szNull )
+  label( @L00000001 )
+  label( @L00000002 )
+
+  label( ScriptExec )
+  registersymbol( ScriptExec )
+  label( @L00000003 )
+
+  LuaFuncs:
+  db 90
+  align 10 CC
+
+  StringExec:
+  mov [rsp+8],rbx
+  push rdi
+  sub rsp,20
+  mov rbx,rcx
+  call _lua_State
+  mov rdi,rax
+  test rax,rax
+  je short @L00000002
+  mov r8,-1
+
+  @L00000001:
+  inc r8
+  cmp byte ptr [rbx+r8],0
+  jne short @L00000001
+  lea r9,[szNull]
+  mov rdx,rbx
+  mov rcx,rdi
+  call _loadL_buffer
+  test eax,eax
+  jne short @L00000002
+  xor r9d,r9d
+  lea r8d,[rax-1]
+  xor edx,edx
+  mov rcx,rdi
+  call _pcall
+  test eax,eax
+  jne short @L00000002
+  mov al,1
+  mov rbx,[rsp+30]
+  add rsp,20
+  pop rdi
+  ret
+
+  @L00000002:
+  mov rbx,[rsp+30]
+  xor al,al
+  add rsp,20
+  pop rdi
+  ret
+
+  align 10 CC
+
+  szNull:
+  dq 0
+
+  align 10 CC
+
+  ScriptExec:
+  mov [rsp+8],rbx
+  push rdi
+  sub rsp,20
+  mov rdi,rcx
+  call _lua_State
+  mov rbx,rax
+  test rax,rax
+  je short @L00000003
+  mov rdx,rdi
+  mov rcx,rax
+  call _luaL_loadfile
+  test eax,eax
+  jne short @L00000003
+  xor r9d,r9d
+  lea r8d,[rax-1]
+  xor edx,edx
+  mov rcx,rbx
+  call _pcall
+  test eax,eax
+  jne short @L00000003
+  mov al,1
+  mov rbx,[rsp+30]
+  add rsp,20
+  pop rdi
+  ret
+
+  @L00000003:
+  mov rbx,[rsp+30]
+  xor al,al
+  add rsp,20
+  pop rdi
+  ret
+
+]]
+
+function command( s )
+  executeCodeEx( 0, nil, getAddressSafe( "StringExec" ), s )
+end
+
+function script( s )
+  executeCodeEx( 0, nil, getAddressSafe( "ScriptExec" ), s )
+end
+
+[ENABLE]
+
+local gameModule = getAddressSafe( "DuniaDemo_clang_64_dx11.dll" ) or getAddressSafe( "DuniaDemo_clang_64_dx12.dll" )
+local offset = 0x600
+local LuaFuncs = gameModule + offset
+fullAccess( LuaFuncs, 0x1000 - offset )
+unregisterSymbol( "LuaFuncs" )
+registerSymbol( "LuaFuncs", LuaFuncs, true )
+
+local aob_lua_State = "E8????????4889C7488B43??44"
+sl = aobScanEx( aob_lua_State )
+if not sl or sl.Count &lt; 1 then stopExec( "'aob_lua_State' not found." ) end
+t = tonumber( sl[0], 16 )
+t = t + readInteger( t + 0x1, true ) + 0x5
+unregisterSymbol( "_lua_State" )
+registerSymbol( "_lua_State", t, true )
+
+local aob_loadL_buffer = "E8????????85C075??8A8424????????84C0"
+sl = aobScanEx( aob_loadL_buffer )
+if not sl or sl.Count &lt; 1 then stopExec( "'aob_loadL_buffer' not found." ) end
+t = tonumber( sl[0], 16 )
+t = t + readInteger( t + 0x1, true ) + 0x5
+unregisterSymbol( "_loadL_buffer" )
+registerSymbol( "_loadL_buffer", t, true )
+
+local aob_luaL_loadfile = "E8????????488B7B??85C075??4889F931D24531C041B9FEFFFFFF"
+sl = aobScanEx( aob_luaL_loadfile )
+if not sl or sl.Count &lt; 1 then stopExec( "'aob_luaL_loadfile' not found." ) end
+t = tonumber( sl[0], 16 )
+t = t + readInteger( t + 0x1, true ) + 0x5
+unregisterSymbol( "_luaL_loadfile" )
+registerSymbol( "_luaL_loadfile", t, true )
+
+local aob_pcall = "E8????????31D285C00F94C2"
+sl = aobScanEx( aob_pcall )
+if not sl or sl.Count &lt; 1 then stopExec( "'aob_pcall' not found." ) end
+t = tonumber( sl[0], 16 )
+t = t + readInteger( t + 0x1, true ) + 0x5
+unregisterSymbol( "_pcall" )
+registerSymbol( "_pcall", t, true )
+
+result, disableinfo = autoAssemble( _script )
+
+[DISABLE]
+
+autoAssemble([[
+
+  unregistersymbol( ScriptExec )
+  unregistersymbol( StringExec )
+
+  unregistersymbol( _pcall )
+  unregistersymbol( _luaL_loadfile )
+  unregistersymbol( _loadL_buffer )
+  unregistersymbol( _lua_State )
+
+]])
+
+local t = getAddressSafe( "LuaFuncs" )
+local offset = 0x600
+executeCodeEx( 0, nil, getAddressSafe( "RtlZeroMemory" ), t, 0x1000 - offset )
+unregisterSymbol( "LuaFuncs" )
+</AssemblerScript>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>105</ID>
+          <Description>"God Mode"</Description>
+          <LastState/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript Async="1">{$STRICT}
+
+{$lua}
+
+if syntaxcheck then return end
+
+[ENABLE]
+
+-- https://forums.guru3d.com/threads/watch_dogs-lua-script-injector.391695/
+-- activates invincibility
+command( "ActivateInvincibility(GetEntityIdFromPlayerIndex(GetLocalPlayerId()))" )
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>24119</ID>
+          <Description>"Time Lapse"</Description>
+          <LastState/>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript Async="1">{$STRICT}
+
+{$lua}
+
+if syntaxcheck then return end
+
+[ENABLE]
+
+-- https://forums.guru3d.com/threads/watch_dogs-lua-script-injector.391695/
+-- make a time lapse, 15 second for full day cycle to 8am
+command( "StartTimeLapse(8, 0, 15)" )
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+      </CheatEntries>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>24117</ID>
+      <Description>"-----------------------------------------------------------"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>554E4B</Color>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>51</ID>
+      <Description>"Think I deserve a cookie? ツ"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>7C7570</Color>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>52</ID>
+      <Description>"https://www.paypal.me/sadjuk"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>7C7570</Color>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>24118</ID>
+      <Description>"https://www.patreon.com/join/sunbeam906"</Description>
+      <LastState Value="" RealAddress="00000000"/>
+      <Color>7C7570</Color>
+      <GroupHeader>1</GroupHeader>
+    </CheatEntry>
+  </CheatEntries>
+  <UserdefinedSymbols/>
+  <Signature>
+    <SignedHash HashSize="132">0N;I3s:St5@)VPFhFs.Sbd%-_oZ#UTrl^QiS8llX9y;n.%e*]S9PmhhqEH4}6}9X{;LhQ}#W?@=(YmCaUTOd*RT!7*e3NNci}(bJ+;2v$D=je1P:F-wFwo5EyUNeKTDk%D3;bH12$+V{Nmf(28lpZdWWuy5Vn$G*W/eJ6</SignedHash>
+    <PublicKey Size="3019">5dZ*HQ*y;zWn;@=c[34DZbD@YZHxc]07XMnH9]OY004,YdAcuzstQ.NhpCaQg6AIpKI?^QXluZR?y1@F5,b8P_8TaZPM}UYAu^tzILzkaeRya)Q_$+F-OiKgDNRcNHE^..L2(s2e#y#x)It_%SOsCw-_,ww=o.JqtVdFTsjG#Rp;qE#U{+d2.i5@Lc/Fbs[q5_W1MTu/vLRr=.^{-t004/lPDc$28VUda01Zh/L^b0%03ZMW03Zkk0001UdV2H#000JJOGiWi^^a60_De66lK:n!32.bRa^vGf6951U69E94oEQKA00)qQO,@Rc1R4/[FZfxb0000ACP[p:R9M5UmwR.8*s?FT:l9ON$t93WAYiZrfnY+NpcsS(7Ing-5+RJ(xFod-K1NnsA213!OtGTXL07HdgX!;S3)i:qhL:Ev89^KSMKlsh7C^9Z0)sw=]}3ax?0_JL?)[j9S,hKA^nl@oz0ZEEy{xVkv+E8CZ[DkMm8s9]ZT}.,4PC@GeR*B5$Gv/j$KP;BAArPfYVbc/d7huzG[NH3^NVBDXm_UAL_,.s0NnZ=6!UGJ[-kWIBQI25e}wPCpC_x2o}fAKx?5!xfb^B0aZcX-^HVI+s;%WX7u)u5Qoi+L/nj0LKl/f*UhuvHN8HZX#=-${=E^dBrECDzqyCPx]VoLNZmI#0+zo/Z,Z_t#Gw/V5@Uvz^RDienHsP*+$J.UYB7fo:;E80ULjV3BRPwh_F!CJCnePD5?mS@djEdLT^R$?NW,u/:N!GY0^D)0VW=!+Nw}Z#Ne_Tg3P_H!xG8?Co4pjnp?758mUndGyqS9}QZrZcn?V?HL[$rZHT]iOy(P{Ylu^]I[=fU[uFO4!oKmNp1PO8xTvkg_.2QsaJp}!TY3QY)=-aIen/Ho-HXSX2-dt71_Kx,MsdFIr0J%Ea;sJh;t@}S62TQh{q@E;LY835;hwse^o:b]XjQ{3YU#h$jsLqC+*%H.btRzQ)IM(Y+?#2S21kXvD)5Af+xFAb?IH8za}o(A/I7sOUyJ34W,eXCPkTpoI0SNqp{eItO[s*@+z,e6!.tN$Ro/SYtYq-$X22+fUv^ikEBYU$:@I*!6tC=M%dN@OUE^qwoDC;J?:$MZ92rb3.v)2M:meSg,.cYNIpf[0lN4j{X1-)%dc5@v3L%*6S-3+0RehP1!c-t0E)/P24]9{wJf[!y-DhbM^)8D]mhmUIz7Nx/UMWQwOwx6(L;vuSJz]NJX6pb[_/huz/p*[cL;cLCD%b:bA+vOYFWxpWDXnqYS/=b[wJ;G7Gp4h[c;%sF_I1LZ@cv?@x;o){kKg3?6,08LFk*/.1Wgu*E!Wl.6$QQjPMC6#3Xv^7kv-H7ykYGYp@%Dk,7rF)DQ5VCIF*g:Jb-Uq_6gL}]TE,y$5[+[P!H,hltTua*V^Ltsd^l^qe=g)ldPBL[Uif13w2$%v.:PMca6bqh}biEd2ZTSES^(bkV*mJfaqJ{3t=6CHNo);*JGSON*-;DBh*UXmjcw6USPX7%6=LQy6RJLTE%ybGej#PQ4OmX#(BQ%a4#+Bs(^NpyCnz0b,1_hzlHRzQOn=IDSn(t3H:;RGY9[5Q$OX/]z%1jwT8:S@0aB2z]H_(f(*koyb,phGde%Fu%-/s*K^+OP^wQzR7h@hRkkw0qUg@xR@3Ojt;nW1E9jJj!pXcQbf]=,q]c[:R%Kq3JZg9XhYkLXSd#{w?QI7OAp5uu45/myj]pJ-g8l*]V]jy-A7g-(R=hh,TKv39ticjJ,,G)W5UjPY-Fk]7DO1l#$Cxf./Pur2t^^TeU-3s[b+kbim)8k.ms10p?J[/oJo(32sOlJReLv1H[D968_/aLl0Ea*TXPA[)5IJL?;{?v9f7?_B8TOdp:7R619wNI.D)%TbU1#8D}_P;}Y;rMd(@v4/QreTt=0j){2.fErnDsujxvD$^:UP9(h[KVYkyCI@*4%uy/ut8N_/QtDTuR)(1thEaJxN,}V2qPi-1re}ga)z]F@D}VDXKzqXH]iUm#R2Fd2C[FOXptDO6iz_eHH-2qV*DPl];;W1,+H6%S=tl.IfFhj]DswzDw^:ljsc@LQP9O8nfl:2TG34(M?=+a(zai1=U#q#s6xj*Qh.sm!67qZL[]XLdU!y0Yur0{e^#lt*aOD+WDYL-L%?ZW!iu[(zDZheLsZgFk7{5dhYfdn)6/[BW,T:Cez^a!RqiWUYrN(.KL;HhGx(h6fWf)U]qjG{J-fcRb2fD5/3?^%u84#MFYEp*SdkmVt0NqgM];h@Cm=h$@zCSs9%Y}?,TmWHubp/NE*j}SX-xLLTeZ9-cF3DiWq/+VUcNAvNGI*F]@ezO.Qs+-e;IIIYG3P#b.BJ#h7i][.F}Bf6+)F*;vd5eeAqWOHq(L)ABUP7{hUrW^-40H7Tc5eQ/GxY7]Te5-mS,,=-9N.]J5HlJlEn^8^]-K(w3(+VXIKm#BuTr1J@K]gj!0H67Yyw06G.o=]$2wM*Q1/x[An]w$Bnn?v[,Fz.oJ{7)G{x$9@B]jZA5osPXBFo:0831Isc4Y.B]y%JgKZUQ=woOIFs;NSbUuQJ8im-]{8i/XgUmS=FvJOD,dXR20^BNNqC6P[^nKjoc/0$O]}9lNvgnCT1E)=K%*26pD%c#aUp;Fc5QYRsC@F:#2fbCoNS48h[Lq.k#eqb,Y/Gf*QRp87$}.1#?ICB4DYVC?LfeuEDJ(aP0KbTVF.$)/x%(iBC7KpL]WkvUf[u_W-n*?mTPa6QHpZH!pbQf^jPrfs,LO,qdj$lTDR?rgr],;y*D2^IHur0B+h{Hg$Ezk[}GpuK]RTgSQ:Juko?Z{1kYPV3:dhPQi[}n9ebRMhVf/Ll#+-2q@(Jq@@/:63N-(/[U-5IdouefS}FgViR)?XOMT%UHp#7q^OfdlQ:;f3W;4V_w50^i8EA7.xz3DogS*TDA-JqByZe/eIM;7%8lh?_j0.q_j#c11E,%blNv/4)Z2buN#rACXt?-uk#[?_r;%+@k!comiNK1MQ)hNalvxZa)*7LO]g^BEm.7diuhm0YydKu)SmPl73%nYi^M)ZOF6,YWEGP1lv@m=R0UGi1zH=AeI:6f1I:g)i=V3p*uQ{_5N)7=d[dv#meg[f.xaF_ZsOo:hfASo0nLt$4L/lO^Lk%0iD?*5c@7Agsk;$hZ79{ID^bJ;Xby(h;$N}udf$@6E):w(}_edh.dX6?_12yvTiUp7jF7k#1tPA_MlWsW$=tV^{-6bM]3H5m#C:5S9aPoUWn=?$11Si(oO=wIA*+P2#sy$29qJ$Z}73bt6cY)90[y($vm9%0S:eWMV!Nr3R8PgKWG(t25otTL{HZ)wo%.E;]PU1PUVB!$si2[rY;wVXnGZeGdA?0exj6C$H20IRm%%WS)7?BJkNf3+96X=3)+e+J1)n[W!*c;g8kt(2+!lu^flK}KK7*COo/JbYu?g0kZP^?b/o%Ci_gvuNny%:(Q!:f{YR=8)}RSo8l_%}ETti,g?mb:@6-^ZzJ(Jug;Zb7t{IR^-1%lLf%DfcjvD6MOaAS;M]j:*YIz03=4]gZy(mMY8Biqwl$tj?(Xe?U1xaHqX8!KXWj/CCmK[i?u?r=}{6sx2F76]}M3VK!Mw9)+!^P0000/MNUMnLSTY}00001XZi^(F#=O7]eM)7uRBu%n]bT=vOZV1$D.[G6uNS!4t$sN=:117^ai4HQvZM(kYLB]Ys8SuD.VIgPmfTD1pvGokqOhgjAgO*Y#0E1?:$y5^EJx7Gxdyyt[}hApw9;jcA{^5=3e{GlwM!%@D:iDnVkgGP7rDABB?5$ww(b</PublicKey>
+  </Signature>
+</CheatTable>
