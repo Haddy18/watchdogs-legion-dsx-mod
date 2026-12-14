@@ -81,9 +81,9 @@ file, or a line, to use the built-in defaults. `0` is off, `1` is on.
 | `[aim] mode` | `21` | `21` feedback, `22` weapon, `23` vibration |
 | `[aim] start` | `0` | where the wall starts, `0`-`9` |
 | `[aim] end` | `6` | where the wall ends, only for mode `22` |
-| `[aim] strength` | `5` | how hard the wall is, `0`-`8` |
+| `[aim] strength` | `2` | how hard the wall is, `0`-`8` |
 | `[idle] enabled` | `1` | light wall on L2 when you do not aim |
-| `[idle] start` / `strength` | `0` / `4` | same meaning as above |
+| `[idle] start` / `strength` | `0` / `2` | same meaning as above |
 | `[fire] enabled` | `1` | R2 effect while you aim |
 | `[fire] mode` / `start` / `end` / `strength` | `22` / `3` / `6` / `7` | the clack on R2 |
 | `[fire] auto` | `1` | an automatic weapon buzzes at the rate of the shots |

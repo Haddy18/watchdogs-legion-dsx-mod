@@ -71,7 +71,7 @@ from 0 to 9):
 
 Mode 24 (slope) left a dead margin at the start of the travel in the game.
 Mode 25 wants ten fixed strengths, so it is not needed for one steady wall.
-The aim uses mode 21 from zone 0 with one fixed strength (`{0,5}`): resistance
+The aim uses mode 21 from zone 0 with one fixed strength (`{0,2}`): resistance
 on the whole travel, sent once and only repeated to keep it alive, like the
 brake.  Sending a new strength for each level of the press is what made the
 aim flicker.

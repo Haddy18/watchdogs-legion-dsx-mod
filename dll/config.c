@@ -82,11 +82,11 @@ void config_load(void)
     g_cfg.aim_mode = get_mode("aim", 21);
     g_cfg.aim_start = clamp(get("aim", "start", 0), 0, 9);
     g_cfg.aim_end = clamp(get("aim", "end", 6), 2, 8);
-    g_cfg.aim_strength = clamp(get("aim", "strength", 5), 0, 8);
+    g_cfg.aim_strength = clamp(get("aim", "strength", 2), 0, 8);
 
     g_cfg.idle_on = get_on("idle", "enabled", 1);
     g_cfg.idle_start = clamp(get("idle", "start", 0), 0, 9);
-    g_cfg.idle_strength = clamp(get("idle", "strength", 4), 0, 8);
+    g_cfg.idle_strength = clamp(get("idle", "strength", 2), 0, 8);
 
     g_cfg.fire_on = get_on("fire", "enabled", 1);
     g_cfg.fire_mode = get_mode("fire", 22);
