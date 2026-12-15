@@ -10,7 +10,7 @@
 #include "dsx.h"
 #include "effects.h"
 #include "log.h"
-#include "rumble.h"
+#include "shot.h"
 
 /* --- adaptive triggers -------------------------------------------------- */
 
@@ -125,6 +125,10 @@ static int g_left_sent = -1;
 static DWORD g_aim_since = 0;      /* when the aim started */
 static DWORD g_aim_low_since = 0;  /* first moment of the near release */
 static int g_fire_hz = -1;     /* frequency sent for an automatic weapon */
+static DWORD g_pulse_until = 0; /* end of the current trigger buzz pulse */
+#define AUTO_PULSE_MS 40       /* trigger buzz lasts this long after each bullet */
+static DWORD g_shot_seq = 0;   /* last shot counter seen from the rumble hook */
+static int g_shot_kick = 0;    /* a shot happened: resend the trigger effect */
 static int g_right_sent = -1;
 static int g_color_sent = -1;
 static DWORD g_last_send = 0;
@@ -168,6 +172,9 @@ void effects_init(void)
     g_aim_low_since = 0;
     g_fire_hz = -1;
     g_throttle_since = 0;
+    g_shot_seq = shot_seq();
+    g_shot_kick = 0;
+    g_pulse_until = 0;
 }
 
 /* The game is playing: only then a trigger may resist. */
@@ -230,6 +237,9 @@ void effects_clear(void)
     g_aim_since = 0;
     g_aim_low_since = 0;
     g_fire_hz = -1;
+    g_pulse_until = 0;
+    g_shot_kick = 0;
+    g_shot_seq = shot_seq();
     g_idle = 1;
     g_aiming = 0;
     g_firing = 0;
@@ -281,8 +291,8 @@ static void apply_triggers(const PadState *state, int aim, int fire, DWORD now)
 
     /* Automatic weapon: the trigger buzzes at the rate of the shots. */
     int fire_hz = 0;
-    if (right_kind == 2 && g_cfg.fire_auto && rumble_auto() == 1) {
-        int gap = rumble_gap();
+    if (right_kind == 2 && g_cfg.fire_auto && shot_auto() == 1) {
+        int gap = shot_gap();
         fire_hz = gap > 0 ? 1000 / gap : FIRE_HZ_DEFAULT;
         if (fire_hz < FIRE_HZ_MIN)
             fire_hz = FIRE_HZ_MIN;
@@ -290,8 +300,34 @@ static void apply_triggers(const PadState *state, int aim, int fire, DWORD now)
             fire_hz = FIRE_HZ_MAX;
     }
 
-    int changed = (left_kind != g_left_sent) || (right_kind != g_right_sent) ||
-                  (right_kind == 2 && fire_hz && fire_hz != g_fire_hz);
+    static int last_auto = -1;
+    int auto_now = fire_hz ? 1 : 0;
+    if (right_kind == 2 && auto_now != last_auto) {
+        last_auto = auto_now;
+        if (auto_now)
+            log_line("fire: automatic gap=%d ms hz=%d", shot_gap(), fire_hz);
+        else
+            log_line("fire: single clack gap=%d ms", shot_gap());
+    }
+    if (right_kind != 2)
+        last_auto = -1;
+
+    int kick = g_shot_kick;
+    g_shot_kick = 0;
+    if (right_kind == 2 && kick)
+        log_line("fire: shot hz=%d", fire_hz);
+    /* Automatic weapon: the trigger buzzes only for a short pulse after each
+     * bullet, then goes back to off until the next bullet. */
+    int desired = right_kind;
+    if (right_kind == 2 && fire_hz) {
+        if (kick)
+            g_pulse_until = now + AUTO_PULSE_MS;
+        if (now >= g_pulse_until)
+            desired = 4;   /* between bullets: trigger free */
+    }
+    int changed = (left_kind != g_left_sent) || (desired != g_right_sent) ||
+                  (right_kind == 2 && kick) ||
+                  (right_kind == 2 && fire_hz && desired == 2 && fire_hz != g_fire_hz);
     if (!changed && now - g_last_send < RESEND_MS)
         return;
     g_last_send = now;
@@ -308,9 +344,13 @@ static void apply_triggers(const PadState *state, int aim, int fire, DWORD now)
         break;
     default: TRIGGER_L_OFF; break;
     }
-    switch (right_kind) {
+    switch (desired) {
     case 3:
         dsx_trigger(DSX_SIDE_RIGHT, DSX_TRIGGER_FEEDBACK, k_right_vehicle, 2);
+        break;
+    case 4:
+        TRIGGER_R_OFF;
+        g_fire_hz = -1;
         break;
     case 2:
         if (fire_hz) {
@@ -331,7 +371,7 @@ static void apply_triggers(const PadState *state, int aim, int fire, DWORD now)
     default: TRIGGER_R_OFF; break;
     }
     g_left_sent = left_kind;
-    g_right_sent = right_kind;
+    g_right_sent = desired;
 }
 
 static void apply_light(int aim, int fire)
@@ -413,6 +453,16 @@ void effects_update(const PadState *state, DWORD now)
 
     if (added & PAD_L1)
         HAPTIC_WEAPON_SWITCH;
+
+    /* Every strong rumble burst of the game is a shot: kick the trigger once
+     * per bullet.  A pistol gives a clack per shot; a rifle stays on the buzz
+     * and resends it at the shot cadence. */
+    DWORD seq = shot_seq();
+    if (seq != g_shot_seq) {
+        g_shot_seq = seq;
+        if (!g_vehicle)
+            g_shot_kick = 1;
+    }
 
     g_aiming = aim;
     g_firing = fire;

@@ -18,8 +18,6 @@ int lua_player_ok(void);    /* 1 a real player entity exists (world is up) */
 int lua_menu(void);         /* 1 main menu / loading, 0 playing, -1 unknown */
 int lua_cinematic(void);    /* 1 a narrative scene plays, 0 no, -1 unknown */
 int lua_paused(void);       /* 1 the world clock stopped: the pause menu is open */
-void lua_scan(void);        /* one-off: list every ammo/weapon global, once */
-void lua_dump_globals(void); /* write every global and nested function to a file */
 void lua_set_extra(int on);  /* test switch: probe the gameplay candidates */
 int  lua_extra_on(void);     /* 1 while the test probe is on */
 void lua_set_deep(int on);   /* 1 = the world is up: entity calls are safe */

@@ -13,7 +13,7 @@ The mod runs inside the game as `dinput8.dll`. A small second program,
 |---|---|---|---|
 | Idle | no effect | no effect | — |
 | Aim | a light wall on the whole travel all the time; firmer while you aim (like the brake) | click at 20-60% | tick when you start and stop aiming |
-| Fire | — | pistol: wall at 30-60% with a firm clack; rifle: 30-120 Hz buzz at the rate of the shots | one hit when you press |
+| Fire | — | pistol: wall at 30-60% with a clack on every shot; rifle or SMG: a short buzz on every bullet | one hit per shot |
 | Change weapon (L1) | — | — | short tick |
 | In a car | brake: firm wall from 30% | throttle: soft wall from 50%, always lighter than the brake | low rumble |
 
@@ -39,7 +39,7 @@ lightbar shows the state: blue idle, white aiming, red firing, orange in a car.
 
 ## Install
 
-1. Download `wdlegion-dsx-1.0.0.zip` from the
+1. Download `wdlegion-dsx-1.1.0.zip` from the
    [releases page](https://github.com/Haddy18/watchdogs-legion-dsx-mod/releases).
 2. Copy `dinput8.dll`, `dsxhelper.exe` and `wdlegion.ini` into
    `Watch Dogs Legion\bin`.
@@ -58,11 +58,11 @@ cd dll
 ## What it does
 
 - Waits for the game window, then asks the game's own Lua engine (Domino) for
-  the player state every 500 ms: in a car or on foot. No memory scan, nothing
-  written to the game.
-- Sends the triggers from the pad alone: the game gives no "a menu is open"
-  signal, so the mod no longer guesses it. The search for a game function that
-  says "the player aims" is in the `scan:` lines.
+  the player state every 500 ms: in a car or on foot. Nothing is written to the
+  game.
+- Reads the clip ammo of the current weapon in game memory. A drop of one is
+  one bullet: a pistol gives a clack per shot, a rifle or SMG gives a short
+  buzz per bullet.
 - Reads the DSX port from `DSX_UDP_PortNumber.txt`, sends `ModId` and asks for
   diagnostics, and uses rumble (type 9) on a pad without haptics.
 
@@ -108,9 +108,9 @@ not a special build. At each start the old log is kept as
 |---|---|
 | `lua: ready (state=...)` | the game's Lua engine was found |
 | `lua: car` / `lua: foot` | the answer from the game |
-| `rumble: hooked ...` | the game's rumble calls are being followed |
-| `lua probe: ...` | other game values, logged when they change |
-| `scan: ...` | one-off list of the game's ammo, weapon and aim functions, at start |
+| `shotwatch: shot #...` | one bullet left the clip |
+| `shotwatch: automatic` / `semi automatic` | the shot cadence says which weapon type it is |
+| `shotwatch: reload` | the clip went up again |
 | `devices: haptics=yes/no` | which haptic type the pad gets |
 | `problem diagnostics: ...` | DSX refused a packet, with the reason |
 
@@ -135,15 +135,24 @@ python mod.py --debug
   the triggers return to your DSX profile.
 - During a cinematic the effects come back if you touch the pad for a few
   seconds, for example to skip the scene.
-- No known game function reports a shot or the rounds left. The mod listens to
-  the game's own rumble instead: a strong burst is a shot, and the time between
-  two bursts sets the buzz of an automatic weapon. The list of game functions
-  that answer is in `docs/game-functions.md`.
+- The shot reader uses fixed offsets in the game's weapon component. They
+  match game build 1.5.6 only. A game update needs new ones.
 - The Lua byte patterns match game build 1.5.6 only. A game update needs new
   ones.
 - The game must not run with BattlEye, as with any mod for this game.
 
 The DSX protocol notes are in [`docs/dsx-mod-kit.md`](docs/dsx-mod-kit.md).
+
+## Antivirus
+
+Some scanners flag `dsxhelper.exe` with a generic machine-learning heuristic.
+On VirusTotal, 2 of 69 engines flag the helper and 0 of 69 flag
+`dinput8.dll`. The helper only sends UDP or named-pipe packets to DSX and
+writes its own log. The source is in this repository, so you can read it and
+build the files yourself.
+
+VirusTotal report for the 1.0.1 zip:
+<https://www.virustotal.com/gui/file/219902ef1bc0b2eac66a1af24da082bb35b96ef44171996336c029bb7d695a73>
 
 ## License
 

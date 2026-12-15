@@ -5,9 +5,6 @@
  * that export to the real system DLL and then runs the mod from inside the
  * game: reads the controller, decides the effects and sends them to DSX.
  *
- * Keys: F5 = ask the game's Lua right now (only for checking),
- *       F6 = write the memory scan candidate list,
- *       F4 = dump every global and function of the game to a file.
  * The mod arms itself once the game is past its loading screen.
  */
 
@@ -25,8 +22,7 @@
 #include "log.h"
 #include "lua.h"
 #include "pad.h"
-#include "rumble.h"
-#include "scan.h"
+#include "shot.h"
 
 /* 1 when the named file exists in %LOCALAPPDATA%: used as a test switch. */
 static int flag_file(const char *name)
@@ -92,7 +88,6 @@ static int pad_changed(const PadState *a, const PadState *b)
 
 static HWND g_wnd = NULL;
 static WNDPROC g_old_proc = NULL;
-static volatile LONG g_dump_request = 0;  /* F4: run the dump on the game thread */
 static int g_lua_value = -2; /* start off any real value so the first log shows */
 /* Calling the game's Lua while it still loads (the splash window) crashes
  * it.  So the calls stay off until the real game window has been up for a
@@ -145,10 +140,6 @@ static LRESULT CALLBACK lua_wndproc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             last_probe[sizeof(last_probe) - 1] = 0;
             log_line("lua probe %d: %s", probe_n, last_probe);
         }
-        /* The one-off scan walks the whole global table: run it only once the
-         * engine answers, never during the boot, where a stall closes the game. */
-        if (v >= 0)
-            lua_scan();
         if (v != g_lua_value) {
             g_lua_value = v;
             log_line("lua: %s [%s]", v == 1 ? "car" : (v == 0 ? "foot" : "no answer"),
@@ -174,11 +165,6 @@ static LRESULT CALLBACK lua_wndproc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
         }
         effects_set_live(live);
         effects_set_car_moving(lua_car_moving());
-        /* The full dump is heavy: it walks every global on the game's window
-         * thread and the game closes itself when that thread stalls.  It runs
-         * only when F4 asks for it. */
-        if (InterlockedExchange(&g_dump_request, 0))
-            lua_dump_globals();
         return 0;
     }
     if (g_old_proc)
@@ -231,11 +217,6 @@ static void ask_lua(void)
              GetLastError());
 }
 
-static int key_down(int vk)
-{
-    return (GetAsyncKeyState(vk) & 0x8000) != 0;
-}
-
 static DWORD WINAPI mod_thread(LPVOID unused)
 {
     (void)unused;
@@ -270,38 +251,10 @@ static DWORD WINAPI mod_thread(LPVOID unused)
     lua_set_extra(0);
     if (lua_probe())
         hook_window();
-    if (!no_dsx && !rumble_hook())
-        log_line("rumble: libscepad!scePadSetVibration not found; no fire cadence");
 
-    static int f4_held = 0, f5_held = 0, f6_held = 0;
-    static DWORD last_lua_poll = 0;
     while (g_running) {
         if (!no_dsx)
             dsx_touch();
-
-        int f4 = key_down(VK_F4);
-        int f5 = key_down(VK_F5);
-        int f6 = key_down(VK_F6);
-        if (f5 && !f5_held) {
-            int ready = lua_probe();
-            log_line("F5: lua=%d, asking the game", ready);
-            if (ready) {
-                g_armed = 1;
-                lua_selftest();
-                ask_lua();
-            }
-        }
-        if (f6 && !f6_held) {
-            scan_dump();
-            log_line("F6: candidate list written");
-        }
-        if (f4 && !f4_held) {
-            InterlockedExchange(&g_dump_request, 1);
-            log_line("F4: globals dump requested");
-        }
-        f4_held = f4;
-        f5_held = f5;
-        f6_held = f6;
 
         PadState state;
         static DWORD last_scan = 0;
@@ -316,6 +269,8 @@ static DWORD WINAPI mod_thread(LPVOID unused)
             prev_state = state;
             effects_update(&state, now);
         }
+        shot_init();
+        shot_poll(now);
         static DWORD last_ping = 0;
         if (!no_dsx && !g_dsx_ok && now - last_ping > 5000) {
             last_ping = now;

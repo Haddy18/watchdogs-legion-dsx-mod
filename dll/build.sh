@@ -16,7 +16,7 @@ if [ -z "$CC" ] || [ ! -x "$CC" ]; then
 fi
 
 "$CC" -O2 -shared -static -o dinput8.dll \
-  hook.c log.c config.c dsx.c pad.c effects.c scan.c lua.c rumble.c \
+  hook.c log.c config.c dsx.c pad.c effects.c lua.c shot.c shot.S \
   -Wl,--enable-stdcall-fixup -luser32 -lshell32 -lsetupapi -lhid -lws2_32 -lpsapi
 "$CC" -O2 -static -mwindows -o dsxhelper.exe dsxhelper.c -lws2_32
 echo "built $(pwd)/dinput8.dll and $(pwd)/dsxhelper.exe"
