@@ -1,5 +1,7 @@
 # Watch Dogs: Legion — DSX mod (adaptive triggers and haptics)
 
+![Watch Dogs: Legion](docs/cover.jpg)
+
 Watch Dogs: Legion has no DualSense support on PC. This mod adds adaptive
 triggers and haptics: it reads the controller and what you do in the game, then
 sends the effects to [DSX](https://store.steampowered.com/app/1812620/DSX/).
@@ -29,7 +31,7 @@ lightbar shows the state: blue idle, white aiming, red firing, orange in a car.
 
 ## Requirements
 
-- Windows, DSX 3 beta (tested on `3.2.0.13`)
+- Windows, DSX 3.2 or newer (tested on `3.2.0.13`)
 - A DualSense for haptics. A DualShock 4 has none, so the mod sends rumble
   instead (stronger and coarser).
 - In DSX: the **PS4** or **Xbox** profile for this game. The PS5 profiles do not
@@ -58,12 +60,12 @@ cd dll
 ## What it does
 
 - Waits for the game window, then asks the game's own Lua engine (Domino) for
-  the player state every 500 ms: in a car or on foot. Nothing is written to the
-  game.
-- Reads the clip ammo of the current weapon in game memory. A drop of one is
-  one bullet: a pistol gives a clack per shot, a rifle or SMG gives a short
-  buzz per bullet.
-- Reads the DSX port from `DSX_UDP_PortNumber.txt`, sends `ModId` and asks for
+  the player state every 500 ms: in a car or on foot.
+- Patches one instruction in game memory (the weapon slot read) to get the
+  player's weapon. The clip ammo drops by one per bullet: a pistol gives a
+  clack per shot, a rifle or SMG gives a short buzz per bullet.
+- Talks to DSX through the mod pipe (`\.\pipe\DSX.Mod.v1`) and falls back to
+  UDP with the port from `DSX_UDP_PortNumber.txt`. Sends `ModId` and asks for
   diagnostics, and uses rumble (type 9) on a pad without haptics.
 
 ## Settings
@@ -139,6 +141,7 @@ python mod.py --debug
   match game build 1.5.6 only. A game update needs new ones.
 - The Lua byte patterns match game build 1.5.6 only. A game update needs new
   ones.
+- The mod patches the game in memory, so online modes are at your own risk.
 - The game must not run with BattlEye, as with any mod for this game.
 
 The DSX protocol notes are in [`docs/dsx-mod-kit.md`](docs/dsx-mod-kit.md).

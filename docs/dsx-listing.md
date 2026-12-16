@@ -19,8 +19,9 @@ From `CONTRIBUTING.md` in that repository:
 - These listing rules: the mod sends data to DSX over UDP or the mod pipe, it is
   free, the author posts it, and it is hosted on an allowed site.
 
-Our mod meets all of them: it sends UDP packets with `ModId` and
-`Diagnostics`, it is free, and the code and the release are on GitHub.
+Our mod meets all of them: it talks to DSX through the mod pipe, with UDP as a
+fallback, sends `ModId` and `Diagnostics`, it is free, and the code and the
+release are on GitHub.
 
 No download, installer or file fields exist: DSX links to the page only.
 
@@ -34,21 +35,22 @@ No download, installer or file fields exist: DSX links to the page only.
   "name": "Watch Dogs: Legion DSX",
   "author": { "name": "Haddy18", "url": "https://github.com/Haddy18" },
   "maintainers": ["Haddy18"],
-  "games": [{ "name": "Watch Dogs: Legion", "steam_app_id": null, "aliases": ["Watch Dogs Legion"] }],
+  "games": [{ "name": "Watch Dogs: Legion", "steam_app_id": 2239550, "aliases": ["Watch Dogs Legion"] }],
   "summary": "Adaptive triggers, haptics and the lightbar for Watch Dogs: Legion.",
-  "description": "L2 resists while you aim, R2 clicks when you fire, the brake and the throttle push back in a car, and the lightbar follows the state. The effects pause in menus, loading screens, pauses and cinematics, and come back when you play again.\n\nInstall: copy dinput8.dll, dsxhelper.exe and wdlegion.ini into the game's bin folder. Needs DSX with the Mod system on and a PS4 or Xbox profile for the game.",
-  "note": "Needs DSX 3.1 or newer, with Settings > Networking > Mod system on.",
+  "description": "L2 has a light wall on the whole travel all the time, and a firmer wall while you aim. R2 clicks at 20-60% while you aim. While firing, a pistol has a wall at 30-60% with a clack on every shot, and a rifle or SMG gives a short buzz on every bullet. In a car the brake is a firm wall from 30% and the throttle a soft wall from 50%, always lighter than the brake. Haptics cover shots, aim in and out, weapon switch and the car. The lightbar follows the state: blue idle, white aiming, red firing, orange in a car.\n\nThe effects stop in menus, loading screens, pauses and cinematics, and come back when you play again. They stay on during a phone call while you use the pad. Online play is at your own risk: the mod patches the game in memory.\n\nInstall: copy dinput8.dll, dsxhelper.exe and wdlegion.ini into the game's bin folder. The mod is a dinput8.dll proxy, so remove any other dinput8.dll from that folder first. Settings go in wdlegion.ini: modes and strengths. The log is off by default.",
+  "note": "Needs DSX 3.2 or newer, with Settings > Networking > Mod system on. Patches the game in memory; online modes at your own risk.",
   "links": { "home": "https://github.com/Haddy18/watchdogs-legion-dsx-mod", "source": "https://github.com/Haddy18/watchdogs-legion-dsx-mod" },
   "features": ["triggers", "lights", "haptics"],
-  "transports": ["udp"],
+  "transports": ["udp", "pipe"],
   "mod_ids": ["wdlegion-dsx"],
-  "requires": { "dsx": "3.1" },
+  "requires": { "dsx": "3.2" },
   "status": "listed"
 }
 ```
 
 The Watch Dogs (2014) mod gets its own entry, with its own repository, its own
-`mod_ids` (`watchdogs-dsx`) and `games: [{ "name": "Watch Dogs" }]`.
+`mod_ids` (`watchdogs-dsx`) and `games: [{ "name": "Watch_Dogs" }]` with
+Steam App ID 243470.
 
 ## How to submit
 
