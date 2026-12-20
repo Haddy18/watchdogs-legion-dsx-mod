@@ -35,17 +35,12 @@ NEXUS_API = "https://api.nexusmods.com/v3"
 USER_AGENT = "Haddy18-nexus-release-sync"
 NAME_MAX = 50
 VERSION_MAX = 50
+DESCRIPTION_PREFIX = "Source code only"
 
-# Files kept in the source archive and files never kept in it.
-SOURCE_EXTENSIONS = {
-    ".c", ".h", ".cpp", ".hpp", ".cc", ".s", ".py", ".sh", ".lua", ".json",
-    ".ini", ".md", ".txt", ".def", ".cfg", ".toml", ".yml", ".yaml",
-}
-SOURCE_NAMES = {"license", "licence", "copying", "makefile"}
-BLOCKED_EXTENSIONS = {
-    ".exe", ".dll", ".asi", ".bat", ".cmd", ".com", ".msi", ".scr",
-    ".zip", ".7z", ".rar",
-}
+# Files kept in the source archive: the mod's own build sources, not scripts,
+# tools or nested archives. Nexus Mods quarantines archives with executables,
+# shell scripts or tools that look like malware until a moderator reviews them.
+SOURCE_EXTENSIONS = {".c", ".h", ".s", ".ini", ".lua", ".json", ".md"}
 
 
 def fail(message: str) -> None:
@@ -131,6 +126,15 @@ def is_source(version: dict) -> bool:
     return name.endswith("(source)") or value.endswith("-source")
 
 
+def is_current_source(version: dict) -> bool:
+    """A source upload made by this version of the script and not quarantined."""
+    return (
+        is_source(version)
+        and (version.get("description") or "").startswith(DESCRIPTION_PREFIX)
+        and version.get("security_scan_status") != "quarantined"
+    )
+
+
 def main_files(api_key: str, mod_id: str) -> list[dict]:
     """Active mod files with their versions, as shown on the Nexus Mods page."""
     found: list[dict] = []
@@ -150,18 +154,23 @@ def main_files(api_key: str, mod_id: str) -> list[dict]:
 def has_source(files: list[dict], version: str) -> bool:
     for mod_file in files:
         for entry in mod_file["versions"]:
-            if version_key(entry.get("version")) == version and is_source(entry):
+            if version_key(entry.get("version")) == version and is_current_source(entry):
                 return True
     return False
 
 
 def legacy_version(files: list[dict], version: str) -> tuple[dict, dict] | None:
-    """First (mod file, version) that holds a non-source upload for this version."""
+    """First (mod file, version) that is not a current source upload for this version."""
     for mod_file in files:
         for entry in mod_file["versions"]:
-            if version_key(entry.get("version")) == version and not is_source(entry):
+            if version_key(entry.get("version")) == version and not is_current_source(entry):
                 return mod_file, entry
     return None
+
+
+def description_for(release: dict) -> str:
+    url = release.get("html_url") or "GitHub Releases"
+    return f"{DESCRIPTION_PREFIX} (no executables). Ready-to-use build: {url}"[:255]
 
 
 def changelog_versions(api_key: str, mod_id: str) -> set[str]:
@@ -233,8 +242,19 @@ def upload_file(api_key: str, file_path: str, filename: str) -> str:
     raise RuntimeError(f"upload {upload_id} did not become available")
 
 
+def keep_source_file(rel: str) -> bool:
+    parts = rel.split("/")
+    base = parts[-1].lower()
+    ext = os.path.splitext(base)[1]
+    if ext not in SOURCE_EXTENSIONS:
+        return False
+    if len(parts) == 1:
+        return base in ("readme.md", "license")
+    return parts[0] in ("dll", "lua")
+
+
 def build_source_archive(token: str, repo: str, tag: str, file_path: str) -> None:
-    """Write a zip of the tag's source files, without executables or nested archives."""
+    """Write a zip of the tag's build sources, without executables or scripts."""
     data = github(token, f"/repos/{repo}/zipball/{tag}")
     kept = 0
     with zipfile.ZipFile(io.BytesIO(data)) as source, zipfile.ZipFile(file_path, "w", zipfile.ZIP_DEFLATED) as out:
@@ -242,12 +262,8 @@ def build_source_archive(token: str, repo: str, tag: str, file_path: str) -> Non
             if info.is_dir():
                 continue
             rel = info.filename.split("/", 1)[1] if "/" in info.filename else info.filename
-            base = os.path.basename(rel)
-            ext = os.path.splitext(base)[1].lower()
-            if ext in BLOCKED_EXTENSIONS:
-                print(f"left out executable/archive: {rel}")
-                continue
-            if ext not in SOURCE_EXTENSIONS and base.lower() not in SOURCE_NAMES:
+            if not keep_source_file(rel):
+                print(f"left out: {rel}")
                 continue
             out.writestr(rel, source.read(info))
             kept += 1
@@ -281,12 +297,14 @@ def publish(api_key: str, token: str, repo: str, mod_id: str, release: dict,
         build_source_archive(token, repo, tag, file_path)
 
         upload_id = upload_file(api_key, file_path, filename)
+        description = description_for(release)
 
         if legacy is not None:
             mod_file, old = legacy
             payload = {
                 "upload_id": upload_id,
                 "name": name,
+                "description": description,
                 "version": version,
                 "file_category": "main",
                 "primary_mod_manager_download": latest,
@@ -313,6 +331,7 @@ def publish(api_key: str, token: str, repo: str, mod_id: str, release: dict,
             "upload_id": upload_id,
             "mod_id": mod_id,
             "name": name,
+            "description": description,
             "version": version,
             "file_category": "main",
             "primary_mod_manager_download": latest,
@@ -350,7 +369,8 @@ def main() -> None:
     for mod_file in files:
         for entry in mod_file["versions"]:
             print(f"  main {entry.get('version')} ({entry.get('name')}): "
-                  f"status={entry.get('security_scan_status')} id={entry.get('id')}")
+                  f"status={entry.get('security_scan_status')} id={entry.get('id')} "
+                  f"description={entry.get('description')!r}")
 
     for release in releases:
         tag = release.get("tag_name")
