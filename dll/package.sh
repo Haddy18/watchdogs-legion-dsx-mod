@@ -25,8 +25,8 @@ SRC_STAGE="$DIST/$NAME-source"
 SRC_OUT="$NAME-source.zip"
 rm -rf "$SRC_STAGE"
 mkdir -p "$SRC_STAGE/dll"
-cp README.md LICENSE dsx.py effects.py mem.py mod.py pad.py "$SRC_STAGE/"
-cp dll/*.c dll/*.h dll/shot.S dll/build.sh dll/install.sh dll/package.sh dll/wdlegion.ini "$SRC_STAGE/dll/"
+cp README.md LICENSE "$SRC_STAGE/"
+cp dll/*.c dll/*.h dll/shot.S dll/wdlegion.ini "$SRC_STAGE/dll/"
 
 python - "$STAGE" "$OUT" "$SRC_STAGE" "$SRC_OUT" <<'PY'
 import os, sys, zipfile
