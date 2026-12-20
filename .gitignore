@@ -8,3 +8,4 @@ tools/.scan.json
 tools/.scan.npy
 dll/*.exe
 *.zip
+dist/
