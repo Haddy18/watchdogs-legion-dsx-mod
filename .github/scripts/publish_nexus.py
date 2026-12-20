@@ -73,10 +73,10 @@ def nexus(api_key: str, method: str, path: str, payload: dict | None = None) -> 
     return json.loads(body) if body else {}
 
 
-def github(token: str, path: str, raw: bool = False) -> bytes:
+def github(token: str, path: str) -> bytes:
     headers = {
         "Authorization": f"Bearer {token}",
-        "Accept": "application/octet-stream" if raw else "application/vnd.github+json",
+        "Accept": "application/vnd.github+json",
         "User-Agent": USER_AGENT,
         "X-GitHub-Api-Version": "2022-11-28",
     }
@@ -235,7 +235,7 @@ def upload_file(api_key: str, file_path: str, filename: str) -> str:
 
 def build_source_archive(token: str, repo: str, tag: str, file_path: str) -> None:
     """Write a zip of the tag's source files, without executables or nested archives."""
-    data = github(token, f"/repos/{repo}/zipball/{tag}", raw=True)
+    data = github(token, f"/repos/{repo}/zipball/{tag}")
     kept = 0
     with zipfile.ZipFile(io.BytesIO(data)) as source, zipfile.ZipFile(file_path, "w", zipfile.ZIP_DEFLATED) as out:
         for info in source.infolist():
