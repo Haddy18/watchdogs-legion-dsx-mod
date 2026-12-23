@@ -157,6 +157,58 @@ build the files yourself.
 VirusTotal report for the 1.0.1 zip:
 <https://www.virustotal.com/gui/file/219902ef1bc0b2eac66a1af24da082bb35b96ef44171996336c029bb7d695a73>
 
+## Contributing
+
+Bug reports, fixes and new effects are welcome. Open an issue before a larger
+change, so the approach stays in one line.
+
+### Report a bug or a mod that does not work
+
+Open an issue with the **Bug report** template. Send logs as text or files, not
+screenshots, and send both from the **same game session**:
+
+- `%LOCALAPPDATA%\wdlegion-hook.log` (the mod)
+- `%LOCALAPPDATA%\wdlegion-helper.log` (packets and DSX replies)
+
+The log is **off by default**. Before you start:
+
+1. In `wdlegion.ini` set `log = 1` in `[general]`.
+2. Close the game and delete both log files. At each start the old log is kept
+   as `wdlegion-hook.log.prev`, so a crash does not lose it.
+3. Start DSX (**Settings → Networking → Mod system** on, **PS4** or **Xbox**
+   profile, not PS5), then the game.
+4. Play 2-3 minutes: aim and fire on foot, then drive a car.
+5. Close the game and send both logs with the issue. Say the game version,
+   game build, mod version, DSX version, controller model and what you already
+   tried.
+
+The [Log](#log) section lists the lines a healthy session shows.
+
+### Build
+
+```bash
+cd dll
+./build.sh     # MinGW-w64 gcc; install it with: winget install BrechtSanders.WinLibs.POSIX.UCRT
+./install.sh   # copies the files into the game folder
+./package.sh   # makes the release and source zip in the repository root
+```
+
+There is no automated test suite: the only end-to-end check is a game session
+with DSX, the logs and `tools/probe.py` / `tools/selftest.py` where they apply.
+
+### Pull requests
+
+- One change per pull request. Say what it changes and why.
+- The mod is in `dll/` and `mod.py` is a Python version with the same effects.
+  The shot offsets and Lua byte patterns match game build 1.5.6 only; the game
+  functions are in [docs/game-functions.md](docs/game-functions.md). `tools/probe.py`
+  and `tools/selftest.py` help check the pad and the DSX packets.
+- Play the change in game with DSX and send the logs from that session.
+- New tunables go in `wdlegion.ini`, the built-in defaults in `dll/` and the Settings
+  table of this README.
+- Keep the code, comments and docs in English.
+- Contributions are MIT-licensed, like this project.
+
 ## License
 
 MIT. See `LICENSE`.
