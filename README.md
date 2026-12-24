@@ -29,9 +29,15 @@ move a stick, the effects stay on.
 When you let go, the mod gives the controller back to your DSX profile. The
 lightbar shows the state: blue idle, white aiming, red firing, orange in a car.
 
+> **Store support:** this mod is only implemented for the **Ubisoft Connect**
+> version of the game (build 1.5.6). The **Steam** version is not supported
+> yet; see
+> [#1](https://github.com/Haddy18/watchdogs-legion-dsx-mod/issues/1).
+
 ## Requirements
 
-- Windows, DSX 3.2 or newer (tested on `3.2.0.13`)
+- Windows, Watch Dogs: Legion on **Ubisoft Connect** (build 1.5.6).
+- DSX 3.2 or newer (tested on `3.2.0.13`)
 - A DualSense for haptics. A DualShock 4 has none, so the mod sends rumble
   instead (stronger and coarser).
 - In DSX: the **PS4** or **Xbox** profile for this game. The PS5 profiles do not
