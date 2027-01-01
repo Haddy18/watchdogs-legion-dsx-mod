@@ -2,7 +2,9 @@
  * Sends the DSX packets that dinput8.dll writes into shared memory.
 
  * The DLL starts this program.  It runs while the game runs and exits when the
- * DLL stops touching the heartbeat (game closed).
+ * game process ends or the DLL stops touching the heartbeat.  A named mutex
+ * keeps a single helper alive: a second instance waits for the first one to
+ * exit instead of sending the same effects twice.
  *
  * Two transports, in this order:
  *   1. the official pipe \\.\pipe\DSX.Mod.v1 (needs use_mod_pipe in DSX).
@@ -35,6 +37,7 @@
 #define IO_TIMEOUT_MS 400
 #define FALLBACK_PORT 6969
 #define MOD_ID "wdlegion-dsx"
+#define HELPER_MUTEX "Local\\WDLegionDsxHelper"
 
 /* DSX writes the port it listens on to this file. */
 static unsigned short read_port(void)
@@ -243,6 +246,24 @@ static void log_reply(const char *tag, const char *reply)
 
 int main(void)
 {
+    /* One helper per game: a second instance waits briefly for the old one to
+     * exit, then takes over.  Two helpers would split the queue and send
+     * conflicting haptics and trigger packets to DSX. */
+    HANDLE mutex = NULL;
+    for (int attempt = 0; attempt < 60 && !mutex; attempt++) {
+        HANDLE m = CreateMutexA(NULL, TRUE, HELPER_MUTEX);
+        if (!m)
+            break;
+        if (GetLastError() == ERROR_ALREADY_EXISTS) {
+            CloseHandle(m);
+            Sleep(50);
+        } else {
+            mutex = m;
+        }
+    }
+    if (!mutex)
+        return 0;
+
     char path[MAX_PATH];
     const char *base = getenv("LOCALAPPDATA");
     snprintf(path, sizeof(path), "%s\\wdlegion-helper.log", base ? base : ".");
@@ -264,7 +285,17 @@ int main(void)
     }
     if (!queue) {
         log_line("no shared memory, exit");
+        if (mutex)
+            CloseHandle(mutex);
         return 1;
+    }
+
+    LONG game_pid = 0;
+    HANDLE game = NULL;
+    if (queue->pid > 0) {
+        game = OpenProcess(SYNCHRONIZE, FALSE, (DWORD)queue->pid);
+        game_pid = queue->pid;
+        log_line("game pid %ld", game_pid);
     }
 
     unsigned short port = read_port();
@@ -301,6 +332,21 @@ int main(void)
     int sent = 0;
 
     for (;;) {
+        /* If the game restarted while we were still alive, follow the new
+         * process instead of lingering on the old one. */
+        LONG pid = queue->pid;
+        if (pid != game_pid) {
+            if (game)
+                CloseHandle(game);
+            game_pid = pid;
+            game = (pid > 0) ? OpenProcess(SYNCHRONIZE, FALSE, (DWORD)pid) : NULL;
+            if (pid > 0)
+                log_line("game pid %ld", pid);
+        }
+        if (game && WaitForSingleObject(game, 0) == WAIT_OBJECT_0) {
+            log_line("game process exited");
+            break;
+        }
         if ((DWORD)GetTickCount() - (DWORD)queue->heartbeat > ALIVE_MS)
             break;
 
@@ -379,9 +425,13 @@ int main(void)
         closesocket(sock);
     }
     log_line("helper stop, %d packets", sent);
+    if (game)
+        CloseHandle(game);
     UnmapViewOfFile((LPCVOID)queue);
     CloseHandle(mapping);
     if (udp_ready)
         WSACleanup();
+    if (mutex)
+        CloseHandle(mutex);
     return 0;
 }
