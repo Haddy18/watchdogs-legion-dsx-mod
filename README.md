@@ -43,7 +43,7 @@ lightbar shows the state: blue idle, white aiming, red firing, orange in a car.
 
 ## Install
 
-1. Download `wdlegion-dsx-1.1.0.zip` from the
+1. Download `wdlegion-dsx-1.1.1.zip` from the
    [releases page](https://github.com/Haddy18/watchdogs-legion-dsx-mod/releases).
 2. Copy `dinput8.dll`, `dsxhelper.exe` and `wdlegion.ini` into
    `Watch Dogs Legion\bin`.
